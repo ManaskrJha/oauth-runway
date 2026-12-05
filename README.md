@@ -10,8 +10,11 @@ and then discovering six weeks of review they had not budgeted for.
 This gives them the answer before they start, and tells them which parts of the
 answer to trust.
 
-Live: _add your deploy URL_
-Repo: _add your repo URL_
+**Live:** https://oauth-runway-p5iy.onrender.com
+**Repo:** https://github.com/ManaskrJha/oauth-runway
+
+> Hosted on a free tier, so if it has been idle the first request takes around
+> 20 seconds to wake. That is the hosting, not the build.
 
 ---
 
@@ -184,7 +187,9 @@ overstating what it did. Those rows are triage for a human, not a verdict.
   checking two sources against each other. A second agent arguing with the first
   would raise quality and roughly double the latency.
 - **Generated guides are stored on disk and do not survive a redeploy on a free
-  tier.** A database would fix it and was not worth it for this.
+  tier.** They persist and are shareable within a running instance, which is
+  enough to demonstrate the flow. A database would fix it properly.
+- **Free tier cold start.** First request after idle takes roughly 20 seconds.
 - **`weak` is not graded.** It groups "the claim drifted from its source" with
   "the page is JavaScript rendered", which are very different problems.
 - **Rate limited, not authenticated.** Six generations per IP per hour, so one
