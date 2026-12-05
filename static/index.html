@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OAuth Runway — how long until your integration can actually launch</title>
+<meta name="description" content="Setup and approval guides for OAuth providers. Every claim labelled verified, inferred or unverified." />
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛫</text></svg>" />
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">
+    <span class="mark">🛫</span>
+    <span>
+      <b>OAuth Runway</b>
+      <em>how long until your integration can actually launch</em>
+    </span>
+  </a>
+  <div class="top-right">
+    <span id="health" class="pill pill-quiet">checking…</span>
+  </div>
+</header>
+
+<main id="view-home">
+
+  <section class="hero">
+    <h1>Before you build the integration, find out what the provider will ask for.</h1>
+    <p class="lede">
+      Creating an OAuth app is rarely the hard part. The hard part is the review,
+      the scope tier you did not know you were in, and the four week wait nobody
+      mentioned. These guides tell you that up front.
+    </p>
+
+    <form id="gen-form" class="gen" autocomplete="off">
+      <input
+        id="gen-input"
+        name="app"
+        type="text"
+        placeholder="Any app or website. Try Calendly, Figma, Zoho, stripe.com…"
+        aria-label="App or website to research"
+        required />
+      <button id="gen-btn" type="submit">Generate a guide</button>
+    </form>
+    <p class="gen-note" id="gen-note">
+      Not in the library? An agent reads the provider's own documentation and writes the guide live.
+    </p>
+
+    <div id="gen-status" class="gen-status" hidden></div>
+  </section>
+
+  <section class="library">
+    <div class="library-head">
+      <h2>The library</h2>
+      <p id="lib-stats" class="muted"></p>
+    </div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+  </section>
+
+  <section class="method">
+    <h2>Why every line here is labelled</h2>
+    <div class="method-grid">
+      <div class="m-card">
+        <span class="ev ev-verified">verified</span>
+        <p>Read today in the provider's own documentation. The source link is on the claim.</p>
+      </div>
+      <div class="m-card">
+        <span class="ev ev-inferred">inferred</span>
+        <p>Reasoned from adjacent docs or consistent reporting. The provider does not state it directly.</p>
+      </div>
+      <div class="m-card">
+        <span class="ev ev-unverified">unverified</span>
+        <p>We could not confirm it. Shown to you as a gap rather than quietly dropped or dressed up.</p>
+      </div>
+    </div>
+    <p class="muted small">
+      A model will write you a confident setup guide for an API that does not exist.
+      The labels are the product. Everything else is formatting.
+    </p>
+  </section>
+
+</main>
+
+<main id="view-guide" hidden></main>
+
+<footer>
+  <span>OAuth Runway</span>
+  <span class="dot">·</span>
+  <a href="/api/docs">API</a>
+  <span class="dot">·</span>
+  <a href="https://github.com/ManaskrJha" rel="noopener">GitHub</a>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

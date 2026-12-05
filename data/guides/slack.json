@@ -1,0 +1,268 @@
+{
+  "provider": "Slack",
+  "slug": "slack",
+  "difficulty": "moderate",
+  "summary": "Building and installing an app is a single sitting. Listing it on the Slack Marketplace is a different sport: since July 2026 you need 10 active workspaces and 20 monthly active users before you can even submit, then a security review that can run ten weeks. Ship unlisted first.",
+  "time_to_dev": {
+    "text": "15 to 45 minutes",
+    "evidence": "verified",
+    "source": "https://docs.slack.dev/quickstart"
+  },
+  "time_to_production": {
+    "text": "Unlisted, same day. Marketplace, 10 workspaces and 20 MAU first, then up to 10 weeks",
+    "evidence": "verified",
+    "source": "https://docs.slack.dev/quickstart"
+  },
+  "cost": {
+    "text": "Free. No submission or listing fee",
+    "evidence": "verified",
+    "source": "https://docs.slack.dev/quickstart"
+  },
+  "where_to_start": "https://api.slack.com/apps. First screen after sign-in is the app list with a create button; the creation modal offers 'From scratch' or 'From an app manifest'. Two supporting entry points, both - Docs home and quickstart: https://docs.slack.dev/quickstart (note: api.slack.com/* doc URLs now 302 to docs.slack.dev/*, so old bookmarks and old blog links are stale).\n- Free developer sandbox: https://",
+  "console_url": "https://api.slack.com/apps",
+  "steps": [
+    {
+      "n": 1,
+      "title": "(Optional but usually necessary) Join the Slack Developer Program at https://api.slack.com/developer-program a",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://api.slack.com/developer-program",
+      "console_url": "https://api.slack.com/developer-program"
+    },
+    {
+      "n": 2,
+      "title": "Go to https://api.slack.com/apps, sign in, create an app",
+      "detail": "Choose 'From scratch' (name + development workspace) or 'From an app manifest'. paste the manifest, pick a development workspace, click Next, verify the summary against what you pasted, click Create. The manifest is also the thing the Slack CLI generates as manifest.json, and apps.manifest.create does the same thing over the API.",
+      "evidence": "verified",
+      "source": "https://api.slack.com/apps",
+      "console_url": "https://api.slack.com/apps"
+    },
+    {
+      "n": 3,
+      "title": "Add scopes",
+      "detail": "App Settings > OAuth & Permissions in the left sidebar, scroll to 'Bot Token Scopes'. Add user token scopes separately in the same screen if you need to act as a user rather than as the bot. In a manifest these live under oauth_config.scopes.bot and oauth_config.scopes.user.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    },
+    {
+      "n": 4,
+      "title": "Add your redirect URL under OAuth & Permissions",
+      "detail": "the redirect_uri must use HTTPS; wildcards are not allowed; the value you send must exactly match a configured URL or be a subdirectory of one; anchors (#) are forbidden in configured URLs. You may either pre-register URLs or pass redirect_uri on each authorize request.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    },
+    {
+      "n": 5,
+      "title": "Install to your development workspace",
+      "detail": "the Install App page gives you the Bot User OAuth Token, which starts with xoxb-. User tokens start with xoxp.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    },
+    {
+      "n": 6,
+      "title": "Build the real OAuth 2.0 flow before you go anywhere near distribution",
+      "detail": "redirect the user to authorize with a state parameter, exchange the code at oauth.v2.access, read the bot token from the top-level response and any user token from the authed_user property (or use oauth.v2.user.access). Token rotation with refresh tokens is supported and opt-in. For org-wide installs, pass the org ID (format E0123456789) as the team parameter.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    },
+    {
+      "n": 7,
+      "title": "Turn on distribution",
+      "detail": "a working OAuth 2.0 flow that mints and stores a token per workspace, SSL on every OAuth redirect URL, interactive component request URL and Events API URL, an onboarding flow (because you cannot hand-hold every workspace), behaviour that respects workspace admin install restrictions, and Enterprise Grid org support. Once activated you get a shareable install URL and an 'Add to Slack' button. This is the unlisted path and it is enough to serve external customers.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    },
+    {
+      "n": 8,
+      "title": "Only if you want the Marketplace",
+      "detail": "get to 10 active workspaces and 20 monthly active users first, then submit from the Manage Distribution / Submit to Marketplace section with listing assets, a demo video, privacy policy, support page and landing page. See the review_process field.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart",
+      "console_url": ""
+    }
+  ],
+  "scopes": [
+    {
+      "text": "Mechanics: Slack separates bot token scopes (the app acts as itself, token xoxb-) from user token scopes (the app acts as a specific person, token xoxp-). Granular scopes are the current model; the old classic single 'bot' scope is legacy. You configure both under OAuth & Permissions, or under oauth_config.scopes.bot /.user in a manifest. Adding a scope after install forces a reinstall for every workspace, so get the scope set right before you have customers.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Flatly disallowed for the Marketplace: admin.*, identity.*, search:read, workflow.steps:execute, triggers:*. These are described as legacy or restricted scopes. admin.* is approved only for members of the partner program, which is a hard gate, not a form you fill in.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Triggers enhanced review or outright denial: any broad *:history scope across workspace messages and files; user-token *:history and user-token files:read used for data collection; search:read.*; files:read; canvases:read. The stated standard is principle of least privilege, and reviewers will ask you to justify each scope against a feature they can actually see working.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Sign in with Slack: the current implementation uses the OpenID Connect scopes openid, profile and email, not the legacy identity.* scopes. Legacy mapping is identity.basic to openid, identity.email to email, identity.avatar and identity.team to profile. Note the trap: identity.* is on the banned list for the Marketplace, so an old Sign in with Slack app has to migrate before it can list. And an app that does nothing but Sign in with Slack is itself disallowed from the Marketplace.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    }
+  ],
+  "review": [
+    {
+      "text": "There is no review at all for a dev app or for unlisted public distribution. The review only exists for a Slack Marketplace listing. Marketplace review, all //docs.slack.dev/slack-marketplace/slack-marketplace-review-guide and the guidelines page: Entry bar before you may submit.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "text": "Installed on at least 10 active workspaces (active = used within the past 28 days) and at least 20 monthly active users. Security and compliance partners working with the Discovery API are exempt.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Fully functional, publicly available, production-ready, no known bugs. The guide says plainly: 'Please do not submit your app for review if it's in private beta, still being built, or hasn't been fully tested.'.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Tested end to end on non-development workspaces, including install, setup, uninstall. Stage 1, Preliminary review: up to 10 business days. Checks listing info, documentation, scope justification, and that OAuth actually works. Your queue position resets if you get bounced here. Stage 2, Functional review: up to 10 weeks for a new app, up to 6 weeks for an update to a listed app. Slack installs the app and tests it end to end. Queue position is held during this stage. Security review: Slack's security team may test at any point after submission and they explicitly will not tell you when. It covers all infrastructure required for core functionality, including any system where customer input can reach Slack or Slack data can reach you. Activities named: automated web application security scanning, automated network security scanning, manual verification that scope requests are appropriate, manual testing of functionality for vulnerabilities, and a manual architecture review. Contact comes from slack-marketplace-security@salesforce.com. Slack states the review 'is not a certification, or proof of a secure application.' Material changes to the app can trigger a re-review and potential delisting. What you must hand over: working test account credentials with access to the full product, a demo video (30 to 90 seconds, publicly accessible YouTube link, closed captions on, ads off, showing real in-Slack functionality with realistic production data), a public privacy policy, a public support page, and a public landing page not behind a login. What commonly fails: insufficient testing or bugs that stop the reviewer from verifying functionality at all; missing or broken test credentials; inadequate or missing demo video; requesting scopes for features you have not built yet ('Please do not submit your app with scopes for a feature that you plan to build at some point in future'); and general poor UX.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    }
+  ],
+  "gotchas": [
+    {
+      "text": "The 10 workspace / 20 MAU wall is the whole game, and it is new. as of July 2026 you need 10 active workspaces and 20 monthly active users before you can even submit, and you must hold that through a review that can run 10 weeks. This is a chicken-and-egg problem that catches every solo builder: you cannot list to get distribution, you need distribution to list. The answer is unlisted public distribution first, Marketplace later.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Unlisted distribution is the actual answer for most people and almost nobody knows it exists. activating public distribution gives you a shareable install URL and an 'Add to Slack' button that works on any external workspace, with no Slack review. The Marketplace buys discoverability and a trust signal, not capability.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "All the old doc URLs moved. api.slack.com/quickstart, api.slack.com/distribution, api.slack.com/slack-marketplace/guidelines all 302 to docs.slack.dev/*. Several api.slack.com reference paths now 404 outright. Any guide or LLM answer citing api.slack.com paths is working from stale ground.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Redirect URI rules are stricter than most OAuth providers. HTTPS mandatory, no wildcards at all, exact match or a subdirectory of a configured URL, and no anchor (#) in the configured value. Local development over http://localhost will not work against the hosted flow, so you need a tunnel with a real HTTPS URL.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Scopes you plan to use later will get you rejected now. Reviewers only consider scopes backed by a feature they can see working, so ship the narrow scope set and expand later, even though expanding forces a reinstall.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "admin.* is partner-program-only. If your product concept depends on workspace administration APIs, you are not getting listed through the normal door, and there is no self-serve path.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Whole categories of app are banned outright, and several of them are exactly what an AI-era builder would try to build. apps that export or back up message data, apps with no meaningful in-Slack functionality, apps that only do Sign in with Slack, third-party Slack clients, anything facilitating crypto or NFT transactions, apps that use Slack data to train large language models, apps enabling destructive actions like bulk message or file deletion or self-destructing messages, MCP servers without meaningful in-Slack functionality, and coded workflows (currently ineligible).",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "The security review happens on their schedule, not yours. 'Due to the nature of testing multiple applications simultaneously, we cannot inform you of when we will be testing your application.' You need your staging and production environments stable and your test account live indefinitely, not just on submission day.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Material changes can get you re-reviewed or delisted. Listing is not a one-time cost, it is an ongoing constraint on how much you can change the product.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Verification tokens are dead. you must authenticate inbound requests with signing secrets or mutual TLS, and run TLS 1.2 or greater on every endpoint, or your app fails the security bar.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Enterprise Grid is a separate shape of problem. and may need an Org Owner or Org Admin, and that Enterprise org support is listed as a distribution prerequisite. A workspace-only mental model will break on your first large customer.",
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/quickstart"
+    }
+  ],
+  "blockers": [
+    {
+      "text": "Fewer than 10 active workspaces or fewer than 20 monthly active users: you cannot submit to the Marketplace at all. No exception except security and compliance partners using the Discovery API.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Needing admin.* scopes: partner program membership required, not self-serve.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Your app falls into a banned category (message export or backup, Slack-data-to-train-LLMs, crypto/NFT, third-party Slack client, Sign in with Slack only, coded workflows, MCP server with no in-Slack functionality): rejected regardless of quality.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "Using legacy identity.* scopes: must migrate to openid/profile/email first.",
+      "evidence": "unverified",
+      "source": "https://docs.slack.dev/quickstart"
+    },
+    {
+      "text": "No public landing page, no public support page, or support behind a login: blocks listing. Not a blocker: nothing above stops you shipping an unlisted publicly distributed app to real external customers today.",
+      "evidence": "inferred",
+      "source": "https://docs.slack.dev/quickstart"
+    }
+  ],
+  "agent_can_do": [
+    {
+      "text": "Pick the minimum bot and user scopes and explain each one.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Draft the app manifest.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Check your app is not in one of the banned Marketplace categories before you invest in a listing.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "you_must_do": [
+    {
+      "text": "Get the app installed in 10 active workspaces with 20 monthly active users before you can even submit to the Marketplace.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Sit through a security review that can run ten weeks.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Decide to ship unlisted first, which is the answer for almost everyone.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://docs.slack.dev/quickstart",
+    "https://api.slack.com/apps",
+    "https://docs.slack.dev/app-management/distribution",
+    "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+    "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review/",
+    "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+    "https://docs.slack.dev/authentication/installing-with-oauth",
+    "https://docs.slack.dev/authentication/sign-in-with-slack",
+    "https://docs.slack.dev/tools/developer-sandboxes/",
+    "https://docs.slack.dev/reference/scopes",
+    "https://api.slack.com/reference/slack-apps/slack-marketplace-checklist",
+    "https://docs.slack.dev/app-management/creating-apps",
+    "https://docs.slack.dev/tools/developer-program/"
+  ],
+  "generated_by": "seeded"
+}

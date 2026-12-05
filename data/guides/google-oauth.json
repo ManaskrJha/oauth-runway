@@ -1,0 +1,307 @@
+{
+  "provider": "Google",
+  "slug": "google-oauth",
+  "difficulty": "hard",
+  "summary": "Getting a working OAuth client takes an hour. Getting it live for real users depends entirely on one screen: whether Google labels your scopes non-sensitive, sensitive or restricted. Non-sensitive is effectively no review. Restricted Gmail or Drive from a hosted server means a paid third-party security assessment and a wait measured in months.",
+  "time_to_dev": {
+    "text": "30 to 60 minutes",
+    "evidence": "unverified",
+    "source": "https://support.google.com/cloud/answer/13463073"
+  },
+  "time_to_production": {
+    "text": "Days if non-sensitive. 6 to 12 weeks for restricted Gmail or Drive",
+    "evidence": "verified",
+    "source": "https://support.google.com/cloud/answer/13463073"
+  },
+  "cost": {
+    "text": "Free unless you need restricted scopes, then a paid CASA assessment",
+    "evidence": "verified",
+    "source": "https://developers.google.com/health/app-verification"
+  },
+  "where_to_start": "https://console.cloud.google.com/ to create the project, then the Google Auth Platform console which is now split across three direct URLs: Branding at https://console.developers.google.com/auth/branding, Audience at the Audience tab, Data Access (scopes) at the Data Access tab, and OAuth clients at https://console.developers.google.com/auth/clients. First screen you hit is 'Google Auth platform n",
+  "console_url": "https://console.developers.google.com/auth/branding",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Create or select a project at https://console.cloud.google.com/.",
+      "detail": "",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 2,
+      "title": "Enable the specific APIs you need (Gmail API, Google Drive API) from APIs & Services > Library",
+      "detail": "Enabling the API is separate from requesting its scopes; both are required.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 3,
+      "title": "Go to Google Auth platform > Branding (https://console.developers.google.com/auth/branding)",
+      "detail": "Click Get Started. Enter app name, user support email, choose audience user type (Internal / External / Personal), enter a developer contact email, accept the Google API Services User Data Policy, click Create.",
+      "evidence": "unverified",
+      "source": "https://console.developers.google.com/auth/branding",
+      "console_url": "https://console.developers.google.com/auth/branding"
+    },
+    {
+      "n": 4,
+      "title": "Go to Audience",
+      "detail": "If External, add test users under Test users. Hard cap of 100 test users.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 5,
+      "title": "Go to Data Access > Add or Remove Scopes",
+      "detail": "The console labels each scope non-sensitive, sensitive, or restricted automatically. Pick the minimum set. This labelling is the single most important screen in the whole process because it decides which of three completely different approval paths you are on.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 6,
+      "title": "Go to Clients > Create client",
+      "detail": "Choose application type (Web application, Android, iOS, Chrome Extension, Desktop app, TVs and Limited Input devices). For Web application, add Authorized redirect URIs and Authorized JavaScript origins. Copy the client ID and client secret.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 7,
+      "title": "Build and test while publishing status is Testing",
+      "detail": "Only your listed test users can authorize, and their grants expire after 7 days.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 8,
+      "title": "Before you can publish",
+      "detail": "complete BRAND VERIFICATION. Verify ownership of your app's top private domain in Google Search Console using a Google account with owner permission, and list every top-level domain used in your home page, privacy policy, terms of service, redirect URIs and JS origins under Authorized domains. Automated review takes a few minutes; manual review 2-3 business days.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 9,
+      "title": "Publish the app (Publish app button) to move to In production.",
+      "detail": "",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 10,
+      "title": "If any scope is sensitive or restricted, submit for DATA ACCESS VERIFICATION",
+      "detail": "You supply: a per-scope justification explaining why a narrower scope will not work, a publicly accessible home page (not behind a login) that visibly relates to the app, a privacy policy hosted on the same domain as the home page that discloses how you access, use, store and share Google user data, and an unlisted YouTube demo video in English showing the full OAuth grant flow with the client ID visible in the browser address bar plus each requested scope actually being used in the product.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 11,
+      "title": "If any scope is restricted AND your app can access that data from or through a third-party server, complete th",
+      "detail": "",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    },
+    {
+      "n": 12,
+      "title": "Repeat the compliance re-verification and the security assessment at least every 12 months from the LOA approv",
+      "detail": "",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073",
+      "console_url": ""
+    }
+  ],
+  "scopes": [
+    {
+      "text": "Three tiers, assigned per-scope by Google and shown in the console. NON-SENSITIVE: no data-access review at all; you only need brand verification if you want your name and logo on the consent screen. SENSITIVE: human review of justification + video. RESTRICTED: human review + annual re-verification + CASA security assessment if a third-party server is involved.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "The tier assignment is the whole game, and the split is counterintuitive. google.com/workspace/gmail/api/auth/scopes and./drive/api/guides/api-specific-auth, opened today.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "Gmail SENSITIVE: gmail.send, gmail.addons.current.message.readonly, gmail.addons.current.message.metadata. Gmail NON-SENSITIVE: gmail.labels, gmail.addons.current.action.compose. Gmail RESTRICTED: https://mail.google.com/, gmail.readonly, gmail.modify, gmail.compose, gmail.insert, gmail.metadata, gmail.settings.basic, gmail.settings.sharing.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "So sending mail is merely sensitive, but reading mail is restricted. gmail.readonly, the scope almost every AI email tool wants, is the expensive one.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "Drive NON-SENSITIVE: drive.file (per-file access to files the user opens with your app), drive.appdata/drive.appfolder, drive.install. Drive SENSITIVE: drive.apps.readonly. Drive RESTRICTED: drive, drive.readonly, drive.metadata, drive.metadata.readonly, drive.activity, drive.activity.readonly, drive.scripts, drive.meet.readonly.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "The biggest single cost lever in this entire provider: drive.file is non-sensitive and Google's own docs explicitly recommend it as the alternative offering 'more streamlined verification'. Designing around drive.file with the Picker instead of drive.readonly takes you from a 6-12 week, $500-$4,500/year path to effectively no review. Worth saying out loud in any guide you ship.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    }
+  ],
+  "review": [
+    {
+      "text": "There are three stacked reviews, not one, and people routinely mistake them for a single step.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "BRAND VERIFICATION: reviews your app name, logo, support email, home page, privacy policy, terms of service and domain ownership. Required for every External app that wants its name and logo shown. It is a stated prerequisite for data access verification. Automated path is minutes; manual path is 2-3 business days.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "DATA ACCESS VERIFICATION for sensitive/restricted scopes: a human reviews your scope justifications, your privacy policy content, and your demo video. Google explicitly checks that you requested 'the least amount of access to user data necessary'. Stated duration up to 10 days for sensitive; 'several weeks' for restricted. Common failure points named in Google's own docs: home page not publicly accessible or not clearly relevant to the app, privacy policy missing the data-usage disclosure, domain not verified in Search Console, branding info changed while a review is in flight, and a video that does not clearly demonstrate each scope being used.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "CASA SECURITY ASSESSMENT: triggered when the app requests restricted scopes and can touch that data from or through a third-party server. Google does not do this itself. An independent App Defense Alliance authorized lab runs it against the CASA framework, which is built on the OWASP Application Security Verification Standard. The lab confirms you handle data securely and can delete user data on request, then issues the letter. Authorized labs listed on appdefensealliance.org today: Bishop Fox, DEKRA, Eydle, Leviathan Security Group, NCC Group, NetSentries, Prescient Security, TAC Security, ValueMentor.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "EXEMPTIONS: verification is not required if the app's user type is Internal (single Workspace domain) or Personal, or while publishing status is Testing, or if the app uses a service account to access only its own data with no Google-account-linked user data.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    }
+  ],
+  "gotchas": [
+    {
+      "text": "SEVEN-DAY TOKENS IN TESTING. While publishing status is Testing with External user type, refresh tokens expire 7 days after consent. Teams build for a month, then discover every integration silently dies weekly.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "TWO SEPARATE 100-USER CAPS. Testing status caps you at 100 test users on the allowlist. Separately, an app that is published but unverified has a hard cap of 100 total users after the unverified-app screen. People conflate these. Whether the published-unverified cap is lifetime-cumulative rather than concurrent is widely reported as cumulative and unrecoverable, but I could NOT confirm that specific characterization from an official page today. Treat as.",
+      "evidence": "inferred",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "BRAND VERIFICATION RESULTS EXPIRE IN 7 DAYS. 'Compliant verification results are valid for 7 days. If you don't publish within that timeframe, the status will change to Need to re-verify.' You can pass and then lose it by not acting.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "EDITING BRANDING MID-REVIEW FAILS THE REVIEW. Changing app name, logo or URLs while a review is active is a named failure cause. Freeze your branding before submitting.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "PRIVACY POLICY MUST BE ON THE SAME DOMAIN AS THE HOME PAGE. A Notion page, a Google Doc, or a policy on a different domain fails.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "HOME PAGE CANNOT BE BEHIND A LOGIN and must visibly relate to the app under review. A generic company landing page or a waitlist gate fails.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "THE DEMO VIDEO HAS SPECIFIC MECHANICAL REQUIREMENTS: unlisted on YouTube, in English, must show the OAuth consent screen with your app name, must show the client ID in the browser address bar, and must show each requested scope actually doing something in the product. Most first submissions fail here. 'most first submissions fail here' is.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "DOMAIN OWNERSHIP IS This surprises people who do not own the apex domain.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "THE CONSOLE MOVED. Scopes are no longer under 'APIs & Services > OAuth consent screen'; they are under Google Auth platform > Data Access. Every older tutorial is wrong about the navigation.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "WORKSPACE ADMINS CAN OVERRIDE EVERYTHING. If a Workspace admin marks your app Trusted, it is treated as internal for that organization, bypassing the 100-user cap and the 7-day expiry. This is the real unlock for B2B deals and lets you sell into an enterprise before you are verified.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "ADDING A SCOPE LATER RE-TRIGGERS REVIEW. Verification is per scope set, not per app, so a feature that adds one restricted scope restarts the expensive path. I could not find a single page stating it plainly.",
+      "evidence": "inferred",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "HTTPS IS REQUIRED for web app redirect URIs, and Google 'may reject OAuth requests that don't originate from or resolve to a secure context'. google.com/identity/protocols/oauth2/policies.",
+      "evidence": "verified",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    }
+  ],
+  "blockers": [],
+  "agent_can_do": [
+    {
+      "text": "Work out which of your scopes are non-sensitive, sensitive or restricted, which decides your whole approval path.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Draft the per-scope justification explaining why a narrower scope will not work.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Check your privacy policy actually discloses how Google user data is accessed, used, stored and shared.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "List every domain that has to appear under Authorized domains.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "you_must_do": [
+    {
+      "text": "Verify domain ownership in Google Search Console with an account that has owner permission.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Record the unlisted demo video showing the consent flow with the client ID visible and each scope in use.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Pay for and sit through the CASA security assessment if you need restricted scopes from a server.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Re-verify every 12 months or lose the restricted scopes.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://support.google.com/cloud/answer/13463073",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "https://developers.google.com/health/app-verification",
+    "https://support.google.com/cloud/answer/15549945",
+    "https://support.google.com/cloud/answer/10311615",
+    "https://support.google.com/cloud/answer/9110914",
+    "https://developers.google.com/terms/api-services-user-data-policy",
+    "https://developers.google.com/identity/protocols/oauth2/policies",
+    "https://developers.google.com/workspace/guides/configure-oauth-consent",
+    "https://developers.google.com/workspace/guides/create-credentials",
+    "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+    "https://www.appdefensealliance.org/standards/casa",
+    "https://www.appdefensealliance.org/certification/authorized-labs"
+  ],
+  "generated_by": "seeded"
+}

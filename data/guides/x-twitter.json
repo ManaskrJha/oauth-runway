@@ -1,0 +1,310 @@
+{
+  "provider": "X / Twitter",
+  "slug": "x-twitter",
+  "difficulty": "moderate",
+  "summary": "Unusual on this list because the gate is money, not approval. Getting an app takes minutes and nobody reviews it. What stops you is the access tier: the free tier is near unusable for a real product, and the paid tiers are expensive relative to what you get.",
+  "time_to_dev": {
+    "text": "15 to 30 minutes",
+    "evidence": "verified",
+    "source": "https://docs.x.com/llms.txt"
+  },
+  "time_to_production": {
+    "text": "Immediate. The constraint is which paid tier you can afford",
+    "evidence": "verified",
+    "source": "https://docs.x.com/llms.txt"
+  },
+  "cost": {
+    "text": "Free tier is barely usable. Real use starts at a paid tier",
+    "evidence": "unverified",
+    "source": "https://docs.x.com/llms.txt"
+  },
+  "where_to_start": "https://console.x.com - the X Developer Console. First screen: sign in with your X account, then review and accept the Developer Agreement and Policy, then complete a short profile describing how you will use the API. Then the dashboard, where the first action is 'New App'. x.com/x-api/getting-started/getting-access.md and docs.x.com/fundamentals/developer-portal.md. Important: this console replac",
+  "console_url": "https://docs.x.com/llms.txt",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Go to https://console.x.com and sign in with your X account.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 2,
+      "title": "Review and accept the Developer Agreement and Policy.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 3,
+      "title": "Complete your profile",
+      "detail": "'Provide basic information about how you'll use the API.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 4,
+      "title": "Click 'New App' / 'Create App'",
+      "detail": "Provide 'a name, description, and use case for your app.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 5,
+      "title": "Enable OAuth 2.0",
+      "detail": "'To enable OAuth 2.0 in your App, you must enable it in your App's authentication settings found in the App settings section of the Developer Console.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 6,
+      "title": "Choose your app type, which decides whether you are a confidential or public client",
+      "detail": "Web App = confidential, Automated App / Bot = confidential, Native App = public, Single Page App = public. 'Confidential clients receive a Client Secret. Public clients use PKCE only.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 7,
+      "title": "Add your callback / redirect URLs to the app's allowlist",
+      "detail": "'URLs must match exactly (including trailing slashes)', 'Maximum of 10 callback URLs per app', 'Use https:// in production', 'For local development, use http://127.0.0.1 (not localhost)'. A long list of protocols is disallowed, including javascript, data, file, ftp, mailto, telnet.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 8,
+      "title": "Select your OAuth 2.0 scopes (full list in scopes_notes).",
+      "detail": "",
+      "evidence": "unverified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 9,
+      "title": "Generate and immediately save credentials from the Keys and Tokens section",
+      "detail": "'Credentials are only displayed once. Store them in a password manager or secure vault.' You get a Bearer Token (app-only, public data), and a Client ID plus Client Secret if you are a confidential client.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 10,
+      "title": "Add a payment method in the console and purchase credits",
+      "detail": "Set a spending limit and optionally auto-recharge.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 11,
+      "title": "Build the authorize URL",
+      "detail": "https://x.com/i/oauth2/authorize?response_type=code&client_id=.&redirect_uri=.&scope=tweet.read%20users.read&state=.&code_challenge=.&code_challenge_method=S256. Parameters required: response_type=code, client_id, redirect_uri, state (up to 500 chars), code_challenge, code_challenge_method (S256 or plain).",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt",
+      "console_url": ""
+    },
+    {
+      "n": 12,
+      "title": "Exchange the authorization code at POST https://api.x.com/2/oauth2/token - FAST",
+      "detail": "'The auth_code has a time limit of 30 seconds. You will have to exchange it with an access token within 30 seconds, or the auth_code will expire.'.",
+      "evidence": "inferred",
+      "source": "https://api.x.com/2/oauth2/token",
+      "console_url": "https://api.x.com/2/oauth2/token",
+      "source_note": "Source returned HTTP 404 on last check; downgraded from verified."
+    }
+  ],
+  "scopes": [
+    {
+      "text": "OAuth 2.0 Authorization Code Flow with PKCE is the only user-context option for new apps. OAuth 1.0a permission levels (Read / Read-write / Read-write-and-DM) are legacy. 'OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2027.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "COMPLETE SCOPE LIST, x.com/fundamentals/authentication/oauth-2-0/authorization-code.md with X's own descriptions:\ntweet.read - All the Tweets you can view, including Tweets from protected accounts\ntweet.write - Tweet and Retweet for you\ntweet.moderate.write - Hide and unhide replies to your Tweets\nusers.email - Email from an authenticated user\nusers.read - Any account you can view, including protected accounts\nfollows.read - People who follow you and people who you follow\nfollows.write - Follow and unfollow people for you\noffline.access - Stay connected to your account until you revoke access\nspace.read - All the Spaces you can view\nmute.read / mute.write\nlike.read / like.write\nlist.read / list.write\nblock.read / block.write\nbookmark.read / bookmark.write\ndm.read - All the Direct Messages you can view, including from protected accounts\ndm.write - Send and manage Direct Messages for you\nmedia.write - Upload media\nbroadcast.read - View your live broadcasts and their chat\nbroadcast.write - Manage your live broadcasts and send chat messages on your behalf.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "NO SCOPE TRIGGERS AN APPROVAL PROCESS. There is no sensitive-scope review, no verification cliff, no restricted-scope application. This is dm.read and users.email feel sensitive but are self-serve selectable.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "THE SCOPE THAT MATTERS OPERATIONALLY IS offline.access. 'By default, the access token you create through the Authorization Code Flow with PKCE will only stay valid for two hours unless you've used the offline.access scope' and 'If this scope is not passed, we will not generate a refresh token.' Omitting it is the single most common cause of an integration that works in testing and dies two hours later.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "THE TRAP: holding a scope does not mean the endpoint is available to you. follows.write and like.write still appear in the list, but 'Following, Likes, and Quote-Posts via the API have been removed from all self-serve tiers' effective April 20, 2026. So a guide that reads the scope table alone will tell developers they can build a follow bot. They cannot, unless they are Enterprise.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "Changing permissions forces re-authorization. 0a: 'Changing permissions requires users to re-authorize your app to get new tokens with the updated scope.' That the same applies to adding OAuth 2.0 scopes is.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    }
+  ],
+  "review": [
+    {
+      "text": "THERE IS NO REVIEW for self-serve API access. This is the headline difference from Salesforce and from X's own pre-2023 history. 'No written approval from X is needed as long as you follow X's automation rules and these Developer Guidelines.' And: 'X does not make policy exceptions for self-serve customers. If you're interested in becoming an Enterprise customer and want to discuss exceptions for your use case, submit the Enterprise API Interest form.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "Enforcement is after the fact, not before. 'Violations can result in app suspension, API access revocation, or permanent account bans.' The troubleshooting docs cover the suspended-app case: 'If your app shows as suspended, check your email for a notice from the X platform team, and review the Developer Guidelines.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "TWO THINGS DO GET REVIEWED, neither required for API access:\n(a) THE DEVELOPER EXHIBIT, an optional public gallery listing. 'Review runs before anything is public. You publish only after it passes.' Rejection reasons, not a real X API product, impersonation, using the default Console app name (your account id plus username) or the default icon, using the X / Grok / xAI logos without being that brand, spam or adult content, or a duplicate listing. No published turnaround time.\n(b) ENTERPRISE ACCESS, via a form at help.x.com/en/forms/xdev/embedded-enterprise-api-interest, described as submitting 'company details, intended use case, expected data volume, and contact information for review'. Leads to a custom contract with a named account manager. No published turnaround time or price.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "If you want to label compliance accurately in a product: the real gate on X is not an approval queue, it is whether your intended write operations are still permitted on self-serve tiers at all. See gotchas 4 and 5.",
+      "evidence": "unverified",
+      "source": "https://docs.x.com/llms.txt"
+    }
+  ],
+  "gotchas": [
+    {
+      "text": "THE TIER MODEL EVERY GUIDE DESCRIBES IS GONE. If your product's agent has any 2023-2025 training data it will confidently output 'Free tier: 1,500 posts/month; Basic: $200/month; Pro: $5,000/month; Enterprise: $42,000+/month.' That is wrong for a new developer today. 'Today, we officially launched X API Pay-Per-Use pricing. Public Utility Apps continue to receive free scaled access. Recently active Legacy Free tier users receive a one-time $10 voucher. Basic and Pro plans remain available, and existing subscribers can opt in to Pay-Per-Use.' Read that carefully: Basic and Pro remain for EXISTING subscribers, the Free tier is 'Legacy', and the current docs (introduction, about-x-api, pricing, developer-portal) list no named tiers at all. A new signup in Dec 2026 gets pay-per-use and nothing else. This is the highest-value correction your product can make and it is exactly the kind of thing a 'verified vs inferred' badge should surface.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "OAUTH 1.0a IS DEAD FOR NEW APPS AND DYING FOR EVERYONE. 'OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2027.' Many popular client libraries and almost every older tutorial default to OAuth 1.0a with API Key and Secret. New apps get Client ID and Secret only. Existing apps can run both side by side while migrating, and there is a token-exchange grant (RFC 8693) to convert stored OAuth 1.0a user tokens to OAuth 2.0 without forcing users to re-authorize.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "TWO HOURS, THEN SILENCE. access tokens last two hours and you get no refresh token unless you requested offline.access. Also the authorization code expires in 30 seconds.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "FOLLOWS, LIKES AND QUOTE-POSTS ARE NO LONGER AVAILABLE ON SELF-SERVE AT ALL. The scopes still exist in the documented scope table. The endpoints do not work for you. Any auto-follow, auto-like or auto-quote product idea is Enterprise-only now.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "YOU CANNOT REPLY UNLESS YOU WERE SUMMONED. 'Programmatic replies via POST /2/tweets are now only permitted when the original Post's author has \"summoned\" the replier (by @mentioning that account or quoting one of its Posts). Additional restrictions apply to programmatically @mentioning or quoting users. These changes affect self-serve tiers only.' This kills the classic reply-bot architecture on self-serve.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "POSTING A LINK COSTS 13x. Post: Create is $0.015, but 'Post: Create (with URL)' is $0.200 per request. Anything that shares links at volume has a wildly different unit economics profile than the headline price suggests. Summoned replies are cheaper at $0.010.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "http://127.0.0.1, NOT http://localhost. Exact-match validation including trailing slashes. Max 10 callback URLs. The error you get is a 415 'Callback URL not approved for this client application.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "CREDENTIALS ARE SHOWN ONCE. Regenerating invalidates the old ones.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "AUTO-RECHARGE CAN STILL LEAVE YOU OUT OF CREDITS. 'Automatic charges can trigger at most once every 5 minutes' and auto-recharge 'does not run while your account balance is zero or negative.' X's own warning: 'If your usage is bursty enough to drain a full recharge in under 5 minutes, you can still see \"out of credits\" errors even with auto-recharge on.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "FREE CREDITS EXPIRE IN 3 MONTHS and are spent before purchased credits. Also each physical card can earn the $20 once across all accounts ever, so you cannot farm it.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "THE 3 MILLION POST READ MONTHLY CAP applies to pay-per-use regardless of how much you are willing to spend.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "CONFIDENTIAL vs PUBLIC IS DECIDED BY A DROPDOWN YOU MIGHT CLICK PAST. Native App and Single Page App are public clients and get no client secret; Web App and Automated App / Bot are confidential and do. Picking wrong means rewriting your token exchange. Also 'You don't need client id for confidential clients with a valid Authorization Header. You still are required to include Client Id in the body for the requests with a public client.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    }
+  ],
+  "blockers": [
+    {
+      "text": "No partner program, no gating, no approval queue for self-serve access. 'No written approval from X is needed.'.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "The practical blocker is money, not permission: there is no free tier for new signups, so you need a card and credits before you can run anything beyond the $20/$50 one-time incentives.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "The hard blockers are capability, not access: follows, likes and quote-posts are removed from all self-serve tiers; replies are only permitted when summoned; volume/firehose streams, likes streams, Powerstream and semantic embedding operators are Enterprise-only; 3 million post reads per month is a hard pay-per-use ceiling. Getting past any of those means an Enterprise contract via a sales form, with no published price or timeline.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "You need an existing X account in good standing to sign in to the console.",
+      "evidence": "inferred",
+      "source": "https://docs.x.com/llms.txt"
+    },
+    {
+      "text": "Post-hoc suspension is a real risk: policy violations lead to app suspension or permanent bans, with notice by email.",
+      "evidence": "verified",
+      "source": "https://docs.x.com/llms.txt"
+    }
+  ],
+  "agent_can_do": [
+    {
+      "text": "Work out which access tier your actual usage needs, which is a pricing question, not an approval one.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Set up the OAuth 2.0 app and callback URLs.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "you_must_do": [
+    {
+      "text": "Put a card down. The constraint here is money, not review.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Decide whether the endpoint limits at your tier make the product viable at all.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://docs.x.com/llms.txt",
+    "https://docs.x.com/x-api/introduction.md",
+    "https://docs.x.com/x-api/getting-started/about-x-api.md",
+    "https://docs.x.com/x-api/getting-started/getting-access.md",
+    "https://docs.x.com/x-api/getting-started/pricing.md",
+    "https://docs.x.com/x-api/getting-started/free-credits.md",
+    "https://docs.x.com/make-your-first-request.md",
+    "https://docs.x.com/fundamentals/authentication/overview.md",
+    "https://docs.x.com/fundamentals/authentication/oauth-2-0/overview.md",
+    "https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code.md",
+    "https://docs.x.com/fundamentals/developer-apps.md",
+    "https://docs.x.com/fundamentals/developer-portal.md",
+    "https://docs.x.com/developer-guidelines.md",
+    "https://docs.x.com/changelog.md",
+    "https://docs.x.com/enterprise-api/getting-started/pricing.md",
+    "https://docs.x.com/forms/enterprise-api-interest.md",
+    "https://docs.x.com/exhibit.md",
+    "https://docs.x.com/x-api/fundamentals/rate-limits.md"
+  ],
+  "generated_by": "seeded"
+}

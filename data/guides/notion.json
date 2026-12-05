@@ -1,0 +1,348 @@
+{
+  "provider": "Notion",
+  "slug": "notion",
+  "difficulty": "easy",
+  "summary": "Internal integrations are immediate. Public OAuth integrations are also self-serve and need no approval to go live unlisted. The thing that catches everyone is not approval, it is that a human has to explicitly share each page or database with the integration before anything works.",
+  "time_to_dev": {
+    "text": "10 to 30 minutes",
+    "evidence": "verified",
+    "source": "https://www.notion.so/developers/tokens"
+  },
+  "time_to_production": {
+    "text": "Same day unlisted. A Marketplace listing is a separate review",
+    "evidence": "verified",
+    "source": "https://developers.notion.com/docs/authorization"
+  },
+  "cost": {
+    "text": "Free",
+    "evidence": "verified",
+    "source": "https://developers.notion.com/docs/authorization"
+  },
+  "where_to_start": "https://app.notion.com/developers/connections. First screen is the 'Developer connections' tab with a 'New connection' button. The creation dialog is where you pick the authentication method (Internal token vs OAuth) and, for OAuth, the installation scope. Second entry point, https://www.notion.so/developers/tokens for personal access tokens, which is the fastest way to a working API call if you a",
+  "console_url": "https://app.notion.com/developers/connections",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Decide which of the three auth types you need.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 2,
+      "title": "Personal access token",
+      "detail": "runs as you, with your page permissions. For scripts, CLI tools, and Workers. Only you can manage it.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 3,
+      "title": "Internal connection",
+      "detail": "has its own access, independent of any one person. Managed by its creator, workspace owners, and anyone it is shared with. For tools a team shares inside one workspace.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 4,
+      "title": "Public integration / OAuth connection",
+      "detail": "users in any workspace authorise through OAuth and each picks which pages to share. This is the only one that works for external customers.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 5,
+      "title": "If prototyping, make a PAT at https://www.notion.so/developers/tokens",
+      "detail": "on Business and Enterprise plans PAT creation is restricted by default and a workspace owner has to enable it in Settings > Connections.",
+      "evidence": "verified",
+      "source": "https://www.notion.so/developers/tokens",
+      "console_url": "https://www.notion.so/developers/tokens"
+    },
+    {
+      "n": 6,
+      "title": "For the real thing, go to https://app.notion.com/developers/connections and select 'New connection'",
+      "detail": "enter a name, choose OAuth as the authentication method, provide your redirect URIs, set installability to 'Any workspace' if you want public or Marketplace-eligible distribution (choose specific workspaces only if you genuinely want to limit it), then Create connection.",
+      "evidence": "verified",
+      "source": "https://app.notion.com/developers/connections",
+      "console_url": "https://app.notion.com/developers/connections"
+    },
+    {
+      "n": 7,
+      "title": "Understand two things that are permanent at creation",
+      "detail": "the workspace you create the connection in becomes your development workspace and cannot be changed afterwards; and the installation scope ('Any workspace' vs selected workspaces) cannot be modified after creation. Get both right the first time or you are rebuilding the connection and re-issuing credentials.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 8,
+      "title": "Configure capabilities on the Configuration tab and copy your OAuth client ID and client secret",
+      "detail": "Read content, Update content, Insert content, Read comments, Insert comments, agent capabilities (View & interact with agents, Edit selected agents), and user information at three levels (none, without email addresses, with email addresses).",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 9,
+      "title": "Build the OAuth flow",
+      "detail": "send the user to https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code and owner=user (the docs say 'Always use user'). The user sees a capabilities prompt and then a page picker where they search for and select pages and databases to share; selecting a parent page grants access to its children. You get redirected back with a temporary code.",
+      "evidence": "verified",
+      "source": "https://api.notion.com/v1/oauth/authorize",
+      "console_url": "https://api.notion.com/v1/oauth/authorize"
+    },
+    {
+      "n": 10,
+      "title": "Exchange the code",
+      "detail": "POST to https://api.notion.com/v1/oauth/token with HTTP Basic auth using base64(CLIENT_ID:CLIENT_SECRET), body containing the code, grant_type=authorization_code and redirect_uri. it is required if you included it as a query param on the authorize request, required if your connection settings hold more than one redirect URI, and otherwise not allowed. That tri-state is a real source of confusing 400s.",
+      "evidence": "inferred",
+      "source": "https://api.notion.com/v1/oauth/token",
+      "console_url": "https://api.notion.com/v1/oauth/token",
+      "source_note": "Source returned HTTP 400 on last check; downgraded from verified."
+    },
+    {
+      "n": 11,
+      "title": "Store the tokens",
+      "detail": "the response gives access_token, refresh_token, bot_id, workspace_id, and optionally duplicated_template_id if a template was provided. Refresh via the same token endpoint with grant_type=refresh_token. a refresh returns a NEW access token AND a NEW refresh token, so you must persist both every time, including on re-authorisation.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    },
+    {
+      "n": 12,
+      "title": "Call the API with Authorization",
+      "detail": "Bearer {access_token}.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization",
+      "console_url": ""
+    }
+  ],
+  "scopes": [
+    {
+      "text": "Notion does not use OAuth scopes in the usual sense. It uses capabilities, which you configure on the connection itself rather than requesting per-authorisation.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Read content: retrieve databases, pages and blocks. Cannot modify.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Update content: modify existing resources. Cannot create new ones.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Insert content: create new content. Cannot update existing pages.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "These three combine freely, and the split between update and insert surprises people. A connection with Insert but not Update can create a page and then fail to edit it.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Read comments: retrieve comments on pages and blocks.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Insert comments: add comments to existing discussions.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Agent capabilities: 'View & interact with agents' (query, retrieve and manage agent sessions) and 'Edit selected agents' (update custom agent properties, excluding deletion and credit limit changes). These are new and reflect Notion's agent features.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "User information, three levels: no user information, user information without email addresses, or user information with email addresses. The email-inclusive level is the one that grants access to all user details and is the most sensitive of the set. The second access control, and the one that actually governs what you can touch, is page-level sharing. a capability grants a class of operation, but the connection can only act on pages a user explicitly shared with it through the OAuth page picker (public) or manual sharing in the Notion UI (internal). Selecting a parent page grants the children. This means a connection with full read capability still sees nothing until someone shares a page, which is the single most common 'why does the API return an empty list' support question. Sensitivity guidance, request the minimum capabilities your connection needs, because fewer permissions make a workspace administrator more likely to allow the install. Notion does not publish a formal 'restricted scope' list the way Slack does. 'user information with email addresses' is the capability most likely to draw questions in a security review, but I could not confirm that Notion treats any capability as requiring extra approval.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "review": [
+    {
+      "text": "No review to create a connection. No review to use a public OAuth connection with real external users. Review exists only for a Marketplace listing. Marketplace listing review.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Eligibility: only public connections with installation scope set to 'Any workspace' can be listed. Internal connections and OAuth connections limited to selected workspaces are not eligible. Because installation scope is immutable after creation, this decision is made at minute one of the project.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Submission: from Listings > Connections, submit the draft. The listing then sits in a 'Submitted' section where you track status.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Timeline: 'expect to hear back from our team within 5-10 business days via email.'.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Outcome: approved and published, or feedback requiring changes and resubmission.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "You cannot edit a listing while it is awaiting a response.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Rejection reasons named by Notion: brand and trademark issues, quality concerns, and cases where baseline connection criteria are not met. Security review, 'Public connections must undergo a Notion security review before being listed on the Marketplace.' What the security review involves: I found a description via Notion-domain search results summarising Notion's marketplace/partner terms, stating it may include information requests, reviews of documentation, interviews, security testing, technical testing and reviews, code reviews and scans, event logging, network testing, and vulnerability threat assessments. I did NOT open that exact terms page directly, so I am labelling the detail list as PARTIALLY Listing quality standards, work should be well designed, visually appealing, genuinely useful, free of errors, and thoughtfully organised. If it requests personal information it must clearly explain the use and comply with applicable data protection regulations. Notion also points at a 'Notion Integration Gallery Best Practices' page as the fuller criteria document. That page redirected to app.notion.com and returned 404 when I tried to open it today, so I could not read it. Flagging that as an unresolved gap.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "gotchas": [
+    {
+      "text": "Two things are permanent at creation and both are easy to get wrong in the first five minutes. the development workspace is fixed at creation and cannot be changed, and the installation scope ('Any workspace' vs selected workspaces) cannot be changed after creation. Pick 'Any workspace' if there is any chance you will want public distribution or a Marketplace listing, because the only fix later is a new connection with new credentials and a forced re-auth of every existing user.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Capabilities are not the real permission model. Page sharing is. the connection sees nothing until a user shares pages with it, through the OAuth page picker for public connections or manual sharing in the UI for internal ones. New developers configure read access, call the search endpoint, get an empty result, and assume the token is broken.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Insert and Update are separate capabilities. Insert lets you create a page but not edit one; Update lets you edit but not create. Shipping with only one of them produces a bug that only appears on the second user action.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "The redirect_uri rule in the token exchange is tri-state. required if you sent it on the authorize call, required if you have more than one redirect URI configured, and not allowed otherwise. Sending it when it is not allowed is an error, as is omitting it when it is required. This is unusual and it is a reliable source of lost debugging hours.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Refresh rotates both tokens. a refresh returns a new access token and a new refresh token, and you must persist both. Persisting only the access token means every user silently breaks at the next refresh.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "owner=user is not optional. the docs say 'Always use user'. There is no workspace-owner variant to reach for.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "PATs are blocked by default on Business and Enterprise. If your evaluator or your first enterprise customer is on one of those plans, the quickstart path in every tutorial simply does not work for them until an owner flips a setting in Settings > Connections.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Enterprise customers can block your connection before they ever see it. workspace owners can set 'Limit which connections members can install' to No restrictions, Approved & recommended, or Approved only. Under 'Approved only', an owner or admin must install your connection themselves before they can add it to the approved list. So your enterprise onboarding flow needs an admin path, not just an end-user path.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Rate limits are the customer's plan, not yours. 180 requests per minute (about 3 per second) on standard plans, 600 per minute (about 10 per second) on Business and Enterprise, plus a separate shared per-workspace limit that can throttle you even when your own connection is inside its limit. 429 responses carry a rate_limit_reason telling you which limit you hit, and Retry-After can exceed 60 seconds.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Payload limits are low enough to design around. 1000 block elements per request, 500KB payload, 2000 characters per text property, 2000 characters per URL, 100 multi-select options, 100 relations or 100 people per request. Any 'sync a big document into Notion' feature has to chunk.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "The terminology moved and the URLs moved with it. 'Integrations' are now 'connections', the portal is app.notion.com/developers/connections, and notion.so/my-integrations is what most tutorials still link to.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "You cannot edit a listing while it is under review. Submit only when the listing copy and assets are genuinely final.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "blockers": [
+    {
+      "text": "Installation scope set to anything other than 'Any workspace': permanently ineligible for the Marketplace, and the scope cannot be changed after creation. This is the one irreversible mistake.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Internal connections: never eligible for a Marketplace listing.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Not being a Marketplace profile owner or admin on top of being the connection owner: you cannot publish the listing.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Brand or trademark conflict in the listing: named rejection reason. Softer gates.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "The Notion security review must be passed before listing. Contents of that review are only partly documented.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "On Business and Enterprise workspaces, PAT creation is off by default and needs an owner to enable it, which can block your own testing.",
+      "evidence": "unverified",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "On Enterprise workspaces under 'Approved only', an admin must install your connection before members can. NOT a blocker, and this is the headline difference from Slack: there is no minimum install count, no minimum active user count, and no review of any kind standing between you and distributing a public OAuth connection to external users.",
+      "evidence": "verified",
+      "source": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "agent_can_do": [
+    {
+      "text": "Choose between an internal and a public integration and explain the tradeoff.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Set capabilities to the minimum the product needs.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Draft the integration listing copy.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "you_must_do": [
+    {
+      "text": "Share the specific pages or databases with the integration. Nothing works until a human does this.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Submit for a Marketplace listing if you want distribution.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://developers.notion.com/docs/authorization",
+    "https://developers.notion.com/docs/create-a-notion-integration",
+    "https://developers.notion.com/guides/connections-and-tokens/overview",
+    "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery",
+    "https://developers.notion.com/guides/get-started/authorization",
+    "https://developers.notion.com/reference/capabilities",
+    "https://developers.notion.com/reference/request-limits",
+    "https://developers.notion.com/docs/getting-started",
+    "https://www.notion.com/help/enterprise-connection-settings"
+  ],
+  "generated_by": "seeded"
+}

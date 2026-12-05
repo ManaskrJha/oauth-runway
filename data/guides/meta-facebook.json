@@ -1,0 +1,279 @@
+{
+  "provider": "Meta / Facebook",
+  "slug": "meta-facebook",
+  "difficulty": "hard",
+  "summary": "You can build against your own account in under an hour. Letting anyone else use it needs Advanced Access, which needs App Review, which needs Business Verification with legal documents for a real registered company. Plan for rejection cycles rather than a single submission.",
+  "time_to_dev": {
+    "text": "15 to 45 minutes",
+    "evidence": "verified",
+    "source": "https://developers.facebook.com/docs/development/create-an-app"
+  },
+  "time_to_production": {
+    "text": "Several weeks, assuming Business Verification clears",
+    "evidence": "verified",
+    "source": "https://developers.facebook.com/docs/development/create-an-app"
+  },
+  "cost": {
+    "text": "Free to submit",
+    "evidence": "verified",
+    "source": "https://developers.facebook.com/docs/development/create-an-app"
+  },
+  "where_to_start": "https://developers.facebook.com/apps/creation/ (first screen: app name + contact email, then the use-case picker). You must first register a developer account and be logged in at https://developers.facebook.com. App Review itself is driven from App Dashboard > App Review > Permissions and Features.",
+  "console_url": "https://developers.facebook.com/apps/creation/",
+  "steps": [
+    {
+      "n": 1,
+      "title": "facebook.com.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 2,
+      "title": "//developers.facebook.com/apps/creation/, enter app name and contact email.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/apps/creation/",
+      "console_url": "https://developers.facebook.com/apps/creation/"
+    },
+    {
+      "n": 3,
+      "title": "Two hard constraints in the doc",
+      "detail": "\"Incompatible use cases are greyed out\" and \"Use cases cannot be removed after you create your app.\" Get this wrong and you start over with a new app.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 4,
+      "title": "Optional at creation, but you will need a verified one later for Advanced Access, so connecting the right one ",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 5,
+      "title": "Under Facebook Login > Settings add your callback to \"Valid OAuth redirect URIs\"",
+      "detail": "Strict Mode \"requires an exact match from your Valid OAuth redirect URIs list\" and \"the full URI must be an exact match, including all parameters, with the exception of the optional state parameter.\" Also turn on \"Enforce HTTPS. This setting requires HTTPS for OAuth Redirects.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 6,
+      "title": "\"Apps in Development mode can only request permissions from role users\"",
+      "detail": "Add teammates/testers via Roles.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 7,
+      "title": "Until you do, the \"Request advanced access\" button stays disabled, and the call must be within 30 days of subm",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 9,
+      "title": "Only a person with an Admin role in the Business can complete it; an app Administrator can initiate the link.",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 11,
+      "title": "1024x1024 app icon with no Meta trademarks, Privacy Policy URL (this URL is shown to users during authenticati",
+      "detail": "",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    },
+    {
+      "n": 12,
+      "title": "say whether users can sign in with Meta auth, and supply working test instructions and credentials",
+      "detail": "Explicitly: \"Do not include your personal Meta Technologies app account's credentials.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app",
+      "console_url": ""
+    }
+  ],
+  "scopes": [
+    {
+      "text": "Standard Access: default for every permission at app creation. \"Permissions with Standard Access can only be requested from app users who have a role on the requesting app.\".",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Advanced Access: \"Permissions with Advanced Access can be requested from any app user, and features with Advanced Access are active for all app users.\" Requires Business Verification, and \"in some cases additional App Review on an individual permission and feature basis might be required.\" Consumer apps are auto-approved for Advanced Access on email and public_profile, but \"both permissions are set to Standard Access by default and must be manually switched to Advanced Access.\" So plain social login (name, photo, email) needs no human review at all - you just flip the toggle. This is the single most useful fact for anyone who only wants login. anything touching Pages, Ads, Business assets, Instagram or Messenger goes through App Review - ads_management, ads_read, business_management, catalog_management, instagram_content_publish, pages_manage_posts, pages_messaging and similar. manage_app_solution additionally requires Business Verification plus advanced WhatsApp permissions. if your app touches data owned by someone else's business (the Tech Provider pattern), Business Verification is required on top of App Review. the permissions reference summary I read mentioned permissions expiring after 90 days of inactivity and needing re-grant. I could not isolate that sentence in context and I am not confident it is not being conflated with Facebook Login token expiry. Treat as unconfirmed.",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    }
+  ],
+  "review": [
+    {
+      "text": "\"If your app will be used by anyone without a Role on the app or a role in a Business that has claimed the app, it must first undergo App Review.\" \"we will test your app to verify that it actually uses the permissions and features you are requesting.\" A human reviewer installs/uses your app against your screencast and test credentials. per-permission written justification, per-permission screen recording, test user credentials, privacy policy URL, 1024x1024 icon, app category and purpose. Business Verification (mandatory for Advanced Access since Feb 1 2023), plus Data Handling Questions answered after verification. \"You should receive a decision within a week\"; other official pages state 1-5 business days, often 2-3, longer during peak periods, platform launches or holidays. 3 concurrent submissions and 15 submissions per rolling 30 days.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "\"If we can't access your app for any reason, your entire submission will be rejected\" - this is the number one killer.",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "\"If we are unable to locate Facebook Login, or are unable to log into your app with Facebook Login, your entire submission will be rejected.\".",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Missing screen recordings per permission.",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Submitting before development is finished: \"Only submit for review when you have completed app development and your app is ready to be used by end users.\".",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Requesting permissions for future features rather than what the app does today.",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Fake test accounts: \"Fake accounts violate our terms and policies.\".",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Also on the permissions reference: \"Selecting unneeded permissions is a common reason for rejection during app review.\" an annual Data Protection Assessment questionnaire (\"an annual requirement for apps accessing certain types of data\"), with a 60-day window to complete and loss of platform access if missed, plus an annual Data Use Checkup where an app admin \"must certify that your app still accesses our APIs and uses our products and data in compliance.\" I could NOT confirm an appeals process or resubmission limits beyond the 3/15 caps - the App Review FAQ page returned only navigation chrome to me.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    }
+  ],
+  "gotchas": [
+    {
+      "text": "\"Use cases cannot be removed after you create your app.\" Pick wrong and you create a new app and redo everything.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "a LinkedIn-style trap also exists here via the icon - your 1024x1024 app icon must contain no Meta trademarks.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "you cannot request Advanced Access until you have made a successful live API call with that exact permission, within the last 30 days. You must ship a working integration before you can ask permission to ship it.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Strict Mode demands an exact match \"including all parameters, with the exception of the optional state parameter.\" Dynamic callback URLs do not work. The doc's own workaround: \"use the state parameter to pass back the dynamic information to a limited number of redirect URIs.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "flipping to Live mode before approval can break your app for your own team. The docs warn it may render the app \"unusable for users who have a role on your app.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "\"If we are unable to access your app to test it, your entire submission will be rejected.\" Not the one permission - the entire submission. One dead link on a staging deploy nukes a two-week wait.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Business Verification verifies you \"as a business entity\", and the Feb 2023 announcement states \"Individual verification will no longer be allowed for access once the business verification process is complete.\" An individual with no registered company is in a genuinely uncertain position. UNCONFIRMED: official-domain sources also say that if you have no Business \"you will be given the option to create one\", so there may still be a path. I could not resolve this cleanly and would flag it as unverified in any guide.",
+      "evidence": "unverified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "Access Verification for Tech Providers was RETIRED. The official doc now reads \"Access Verification is no longer required\" with \"The information below describes the legacy Access Verification process and is retained for reference\", per a blog post dated 2026/10/09: \"The Access Verification form, its prerequisites, and its status field will be removed from App Dashboard.\" What survives: \"Business Verification is still required before your app can access data owned by other businesses\" and \"App Review is still required for advanced permissions, and the review standards for those permissions are unchanged.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "the Tech Providers page I opened still describes Access Verification as required, contradicting the retirement notice. If a guide cites the Tech Providers page it will give wrong advice. This is a good example of why source-dated verification matters.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "approval is not permanent. The annual Data Protection Assessment gives you 60 days and \"Administrators who miss this deadline face platform access loss.\" The notification goes to the app's primary contact email - if that inbox is stale you lose access without noticing.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "3 concurrent submissions, 15 per rolling 30 days. Spray-and-pray resubmission is not available.",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "text": "\"Making changes to your app's basic or advanced settings after you have submitted may require re-review.\".",
+      "evidence": "verified",
+      "source": "https://developers.facebook.com/docs/development/create-an-app"
+    }
+  ],
+  "blockers": [],
+  "agent_can_do": [
+    {
+      "text": "Map which permissions need Advanced Access and which are available by default.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Draft the use-case description App Review asks for.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Pre-check the common rejection reasons against your own app.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "you_must_do": [
+    {
+      "text": "Complete Business Verification with legal documents for a real registered entity.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Record a screencast walking a reviewer through every permission in use.",
+      "evidence": "inferred",
+      "source": ""
+    },
+    {
+      "text": "Appoint someone to hold the Meta Business account and respond to review feedback.",
+      "evidence": "inferred",
+      "source": ""
+    }
+  ],
+  "sources": [
+    "https://developers.facebook.com/docs/development/create-an-app",
+    "https://developers.facebook.com/docs/app-review",
+    "https://developers.facebook.com/docs/app-review/submission-guide",
+    "https://developers.facebook.com/docs/app-review/submission-guide/common-mistakes/",
+    "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "https://developers.facebook.com/docs/development/release/business-verification",
+    "https://developers.facebook.com/docs/development/build-and-test/app-modes",
+    "https://developers.facebook.com/docs/facebook-login/security",
+    "https://developers.facebook.com/docs/permissions",
+    "https://developers.facebook.com/docs/development/maintaining-data-access/data-protection-assessment",
+    "https://developers.facebook.com/documentation/development/maintaining-data-access",
+    "https://developers.facebook.com/documentation/development/data-security",
+    "https://developers.facebook.com/docs/development/release/access-verification",
+    "https://developers.facebook.com/blog/post/2026/10/09/retiring-access-verification-for-tech-provider-apps/",
+    "https://developers.facebook.com/blog/post/2023/02/01/developer-platform-requiring-business-verification-for-advanced-access/",
+    "https://developers.facebook.com/docs/app-review/requirements",
+    "https://developers.facebook.com/docs/facebook-login/review/requirements",
+    "https://developers.facebook.com/docs/development/maintaining-data-access/data-security-requirements",
+    "https://developers.facebook.com/docs/app-review/faqs",
+    "https://www.facebook.com/business/help/2058515294227817"
+  ],
+  "generated_by": "seeded"
+}

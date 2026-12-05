@@ -1,0 +1,158 @@
+# OAuth Runway
+
+**How long until your integration can actually launch.**
+
+A developer building an AI agent needs their users to connect an app. Before
+that can ship, they usually need their own OAuth app with the provider, and
+often an approval. Today they find that out by reading five doc sites, guessing,
+and then discovering six weeks of review they had not budgeted for.
+
+This gives them the answer before they start, and tells them which parts of the
+answer to trust.
+
+Live: _add your deploy URL_
+Repo: _add your repo URL_
+
+---
+
+## The one decision that shaped everything
+
+**Every factual claim in a guide carries an evidence level and, where one
+exists, a source URL.**
+
+| Level | Means |
+|---|---|
+| `verified` | Read in the provider's own documentation, source URL attached |
+| `inferred` | Reasoned from adjacent documentation or consistent reporting. The provider does not state it directly |
+| `unverified` | Could not be confirmed. Shown as a gap rather than quietly dropped or dressed up |
+
+Every guide opens with the split: *"68% of this guide is backed by a source"*,
+broken into those three.
+
+The reason is simple. A model will write a fluent, confident, completely wrong
+setup guide for an API that does not exist, and a developer cannot tell the
+difference by reading it. An unlabelled guide is a liability dressed as a
+product. The labels are the product; the rest is formatting.
+
+It also forces an honest answer to the brief's actual question, *what can an
+agent do for you and where do you take over*. Every guide splits exactly that.
+
+## Scope, and why this slice
+
+The brief describes a library of 100 guides plus live generation. This ships
+**eight seeded guides and the live generation flow**, which is the smallest
+thing that proves the idea.
+
+The eight were chosen for contrast, not coverage:
+
+| Provider | Dev app | Live for real users | Why it is here |
+|---|---|---|---|
+| GitHub | 5 to 10 min | Same day, no approval | The easy end of the range |
+| Notion | 10 to 30 min | Same day unlisted | Approval is not the blocker, a human sharing pages is |
+| Slack | 15 to 45 min | 10 workspaces and 20 MAU before you can submit, then up to 10 weeks | A chicken and egg wall most builders do not know exists |
+| X | 15 to 30 min | Immediate | The gate is money, not review |
+| Google | 30 to 60 min | Days, or 6 to 12 weeks for restricted Gmail | One console screen decides which of three worlds you are in |
+| Meta | 15 to 45 min | Several weeks | Needs Business Verification with legal documents |
+| Salesforce | 15 to 45 min | Own org same day, AppExchange months | Two completely different projects behind one name |
+| LinkedIn | Under an hour | Often no self-serve path at all | The honest answer is sometimes "you cannot" |
+
+A guide that says "every provider takes about a week" is worse than useless.
+The spread between GitHub and LinkedIn **is** the information.
+
+## Running it
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # add a Gemini API key for live generation
+uvicorn app.main:app --reload
+```
+
+Open http://localhost:8000
+
+The library works without an API key. Live generation needs one; get a free key
+at https://aistudio.google.com/apikey. The header tells you which mode you are in.
+
+### The tools
+
+```bash
+python3 tools/build_library.py research.json   # research prose  -> guide JSON
+python3 tools/verify.py --sample 45            # check claims against their sources
+python3 tools/fix_sources.py                   # repair or downgrade broken citations
+```
+
+## What the verification pass actually found
+
+This is the part worth reading, because every finding was a defect in my own
+pipeline that I did not spot by eye.
+
+**1. Placeholder URLs were being cited as sources.** Provider docs are full of
+example redirect URIs. A naive URL scrape turned `http://127.0.0.1` and
+`https://example.com/path` into citations. A claim sourced to `127.0.0.1` is
+worse than an uncited one, because it looks checked. Fixed by filtering
+placeholder hosts and any URL containing `...`, `<`, or `YOUR_`.
+
+**2. A real dead citation.** The Salesforce security implementation guide was
+cited at a versioned path that 404s. The document exists at a different URL.
+Repaired, and the repair is recorded in `tools/fix_sources.py` rather than
+silently applied.
+
+**3. One genuinely dead endpoint**, on the X guide, correctly downgraded from
+`verified` to `inferred` with a note saying why.
+
+**4. The one that matters most: my checker was wrong about what "dead" means.**
+The first version treated any failed request as a dead source and downgraded the
+claim. It wiped out every verified claim on the Salesforce guide, taking it from
+68% confidence to 37%. The cause was not a dead document. It was an SSL
+certificate chain that does not resolve under this Python install, while `curl`
+on the same machine fetches the file fine.
+
+So an automated verifier that does not separate *"the server said 404"* from
+*"I could not reach it"* will quietly destroy good data and report it as
+diligence. The checker now distinguishes them and leaves unreachable sources
+untouched, naming the host so a human can look.
+
+Current run: 17 supported, 18 weak, 0 dead, 10 unreachable. Full output in
+[VERIFICATION.md](VERIFICATION.md).
+
+**On the 18 weak results.** Most are not wrong claims. They are documentation
+sites that render their text in JavaScript, so fetching the HTML finds nothing.
+That is itself a finding: a large share of provider documentation cannot be
+checked by fetching a page, so any pipeline claiming to verify automatically is
+overstating what it did. Those rows are triage for a human, not a verdict.
+
+## Limitations
+
+- **Eight guides, not 100.** The pipeline scales, the research time does not.
+- **The agent is one model with search grounding.** No multi pass, no cross
+  checking two sources against each other. A second agent arguing with the first
+  would raise quality and roughly double the latency.
+- **Generated guides are stored on disk and do not survive a redeploy on a free
+  tier.** A database would fix it and was not worth it for this.
+- **`weak` is not graded.** It groups "the claim drifted from its source" with
+  "the page is JavaScript rendered", which are very different problems.
+- **No auth, no rate limiting.** The generate endpoint is open. Fine for a
+  take home, not for anything real.
+- **The agent can read about a setup process. It cannot perform one.** Nothing
+  here has actually created an OAuth app end to end, and the guides say so in
+  the "you have to do yourself" section rather than implying otherwise.
+- **Provider documentation changes.** A guide is a snapshot. `verify.py` exists
+  because of that, and in a real version it would run on a schedule and flag
+  drift rather than waiting for someone to notice.
+
+## If this were the real thing
+
+The next three things, in order:
+
+1. **Run the verifier on a schedule** and show a staleness age on every guide.
+   Supply health is not a one time check, it is a monitored number.
+2. **Make a `weak` result route to a human queue** with the specific sentence
+   to check, so correcting a guide takes two minutes rather than a re-read.
+3. **Let the agent attempt the setup** in a sandbox for providers where that is
+   possible, and record what actually happened rather than what the docs claim.
+   The gap between those two is the most valuable thing this product could own.
+
+---
+
+Built for the Composio APM Integrations take home.
+Starting point for the problem: Composio's managed OAuth app directory, https://composio.dev
