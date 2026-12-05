@@ -1,4 +1,8 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-httpx==0.28.1
-pydantic==2.10.4
+# Ranges, not exact pins. Render defaults to the newest Python it has, and an
+# exact pydantic-core pin with no wheel for that interpreter sends pip off to
+# compile Rust on a read-only filesystem, which is how the first deploy died.
+# .python-version pins the interpreter; these stay loose so wheels exist.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+httpx>=0.28,<1.0
+pydantic>=2.10,<3.0
