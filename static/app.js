@@ -37,6 +37,8 @@ async function health() {
 function card(g) {
   const agentTag =
     g.generated_by === "agent" ? `<span class="tag-agent">agent written</span>` : "";
+  const testedTag = g.evidence_counts && g.evidence_counts.tested
+    ? `<span class="tag-tested">${g.evidence_counts.tested} tested</span>` : "";
   return `
   <a class="card" href="/g/${encodeURIComponent(g.slug)}" data-slug="${esc(g.slug)}">
     <div class="card-top">
@@ -48,7 +50,7 @@ function card(g) {
       <div class="row"><span>Working dev app</span><span>${esc(g.time_to_dev || "—")}</span></div>
       <div class="row"><span>Live for real users</span><span>${esc(g.time_to_production || "—")}</span></div>
       <div class="row"><span>Cost</span><span>${esc(g.cost || "—")}</span></div>
-      <div class="row"><span>Backed by sources</span><span>${g.confidence_pct}% ${agentTag}</span></div>
+      <div class="row"><span>Backed by sources</span><span>${g.confidence_pct}% ${testedTag} ${agentTag}</span></div>
     </div>
   </a>`;
 }
@@ -140,7 +142,7 @@ function claimList(items) {
   return `<ul class="claims">${items
     .map(
       (c) => `<li>${esc(c.text)}
-        <div class="claim-meta">${evBadge(c.evidence)}${srcLink(c.source)}</div>
+        <div class="claim-meta">${evBadge(c.evidence)}${c.tested_on ? `<span class="muted small">setup attempt, ${esc(c.tested_on)}</span>` : ""}${srcLink(c.source)}</div>
       </li>`
     )
     .join("")}</ul>`;
@@ -156,7 +158,7 @@ function fact(label, claim) {
 
 function renderGuide(g) {
   const c = g.evidence_counts;
-  const total = c.verified + c.inferred + c.unverified || 1;
+  const total = (c.tested || 0) + c.verified + c.inferred + c.unverified || 1;
   const pct = (n) => (100 * n) / total;
 
   guideEl.innerHTML = `
@@ -173,11 +175,13 @@ function renderGuide(g) {
   <div class="confidence">
     <b>${g.confidence_pct}% of this guide is backed by a source.</b>
     <div class="bar">
+      <i class="b-tested" style="width:${pct(c.tested || 0)}%"></i>
       <i class="b-verified" style="width:${pct(c.verified)}%"></i>
       <i class="b-inferred" style="width:${pct(c.inferred)}%"></i>
       <i class="b-unverified" style="width:${pct(c.unverified)}%"></i>
     </div>
     <div class="bar-key">
+      ${c.tested ? `<span>${evBadge("tested")} ${c.tested} confirmed by doing it</span>` : ""}
       <span>${evBadge("verified")} ${c.verified} read in the provider's docs</span>
       <span>${evBadge("inferred")} ${c.inferred} reasoned from adjacent sources</span>
       <span>${evBadge("unverified")} ${c.unverified} could not be confirmed</span>

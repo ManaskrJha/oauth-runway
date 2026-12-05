@@ -205,6 +205,72 @@
   ],
   "gotchas": [
     {
+      "text": "The product UI says 'connection'. Notion's developer documentation says 'integration'. Same object, two words, and nothing on either surface tells you they are the same thing.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "The internal versus public integration model described in the docs no longer exists. The real choice is Authentication method: API token or OAuth.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "That auth choice silently decides Marketplace eligibility. API token is limited to one workspace and is NOT Marketplace-eligible. OAuth supports multiple workspaces and is.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "The development workspace cannot be changed after creation. This is stated once, in grey text, under the dropdown, with no warning styling.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "Redirect URIs must be HTTPS, with no URL fragments, no relative paths, no wildcards and no public IP addresses. A localhost or 127.0.0.1 callback will be rejected.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "The client secret is generated for you automatically, which is the opposite of GitHub's behaviour. The full authorization URL is also pre-built for you.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "Reading user email addresses is its own separate capability tier, distinct from reading basic profiles. Worth knowing before a privacy review asks about it.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "Agent capabilities, which let a connection invoke and edit Notion agents, exist ONLY on the API token type. That is the type limited to a single workspace and barred from the Marketplace. If you are building an agent, that constraint decides your auth method for you.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "Your own connections do not appear in a page's Connections menu by default. The list shows Marketplace suggestions, and you have to type in the search box before your own connection appears. It is easy to conclude it was never created.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "Connections is two levels deep in the page menu: the three dots, then More, then Connections.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "A banner on the Developer connections page warns that OAuth connections only appear in their development workspace, and to switch workspaces if you cannot find one.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
       "text": "Two things are permanent at creation and both are easy to get wrong in the first five minutes. the development workspace is fixed at creation and cannot be changed, and the installation scope ('Any workspace' vs selected workspaces) cannot be changed after creation. Pick 'Any workspace' if there is any chance you will want public distribution or a Marketplace listing, because the only fix later is a new connection with new credentials and a forced re-auth of every existing user.",
       "evidence": "verified",
       "source": "https://developers.notion.com/docs/authorization"
@@ -344,5 +410,6 @@
     "https://developers.notion.com/docs/getting-started",
     "https://www.notion.com/help/enterprise-connection-settings"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "tested_on": "2026-12-05"
 }

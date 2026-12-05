@@ -264,6 +264,15 @@ h2 {
 .diff-3 { background: var(--d3); }
 .diff-4 { background: var(--d4); }
 
+.tag-tested {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 .tag-agent {
   font-size: 11px;
   color: var(--inferred);
@@ -283,6 +292,7 @@ h2 {
   border-radius: 4px;
   white-space: nowrap;
 }
+.ev-tested     { color: #fff; background: var(--accent); }
 .ev-verified   { color: var(--verified);   background: var(--verified-bg); }
 .ev-inferred   { color: var(--inferred);   background: var(--inferred-bg); }
 .ev-unverified { color: var(--unverified); background: var(--unverified-bg); }
@@ -337,6 +347,7 @@ h2 {
   margin: 10px 0 9px;
 }
 .bar i { display: block; height: 100%; }
+.bar .b-tested { background: var(--accent); }
 .bar .b-verified { background: var(--verified); }
 .bar .b-inferred { background: var(--inferred); }
 .bar .b-unverified { background: var(--line-2); }

@@ -8,6 +8,9 @@ that came from Google's own documentation or from a model's guess.
 
 Three evidence levels, and they are deliberately coarse:
 
+  tested     - someone went and did it, in a real account, on a real date.
+               Outranks documentation, because documentation drifts and a
+               setup attempt does not.
   verified   - read today in the provider's own documentation, source URL given
   inferred   - reasoned from adjacent documentation or consistent third party
                reporting, but the provider does not state it directly
@@ -22,10 +25,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from typing import Any, Literal
 
-Evidence = Literal["verified", "inferred", "unverified"]
+Evidence = Literal["tested", "verified", "inferred", "unverified"]
 Difficulty = Literal["easy", "moderate", "hard", "very hard"]
 
-EVIDENCE_ORDER: dict[str, int] = {"verified": 0, "inferred": 1, "unverified": 2}
+EVIDENCE_ORDER: dict[str, int] = {"tested": 0, "verified": 1, "inferred": 2, "unverified": 3}
 
 DIFFICULTY_SCORE: dict[str, int] = {
     "easy": 1,
@@ -42,6 +45,7 @@ class Claim:
     text: str
     evidence: Evidence = "unverified"
     source: str = ""
+    tested_on: str = ""      # date of the setup attempt, for tested claims
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -54,6 +58,7 @@ class Claim:
             text=str(d.get("text", "")),
             evidence=_coerce_evidence(d.get("evidence")),
             source=str(d.get("source") or ""),
+            tested_on=str(d.get("tested_on") or ""),
         )
 
 
@@ -129,7 +134,7 @@ class Guide:
         Shown at the top of every guide. A guide that is 20% verified is still
         useful, but the reader is told that before they act on it.
         """
-        counts = {"verified": 0, "inferred": 0, "unverified": 0}
+        counts = {"tested": 0, "verified": 0, "inferred": 0, "unverified": 0}
         for c in self.all_claims():
             counts[c.evidence] = counts.get(c.evidence, 0) + 1
         for s in self.steps:
@@ -141,8 +146,9 @@ class Guide:
         total = sum(counts.values())
         if not total:
             return 0
-        # inferred counts half. unverified counts nothing.
-        return round(100 * (counts["verified"] + 0.5 * counts["inferred"]) / total)
+        # tested and documented count full, inferred half, unverified nothing.
+        backed = counts["tested"] + counts["verified"] + 0.5 * counts["inferred"]
+        return round(100 * backed / total)
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)

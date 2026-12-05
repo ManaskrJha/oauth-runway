@@ -17,6 +17,7 @@ Two things are deliberate here.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
@@ -25,12 +26,37 @@ from typing import Any
 
 import httpx
 
+from . import retrieval
 from .schema import Guide
+
+
+def _load_env() -> None:
+    """Read .env into the environment if it exists.
+
+    Deliberately not a dependency. Four lines of parsing is cheaper than
+    another package, and the file format here is two keys.
+    """
+    env = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if not os.path.exists(env):
+        return
+    try:
+        with open(env, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, _, v = line.partition("=")
+                os.environ.setdefault(k.strip(), v.strip().strip("'\""))
+    except OSError:
+        pass
+
+
+_load_env()
 
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TIMEOUT_S = float(os.environ.get("AGENT_TIMEOUT_S", "180"))
 
 
@@ -91,11 +117,11 @@ JSON_SHAPE = """{
   "where_to_start": "One sentence naming the exact portal and first screen.",
   "console_url": "https://...",
   "steps": [
-    {"n": 1, "title": "Short imperative", "detail": "What the developer actually does and what to watch for.", "evidence": "...", "source": "url", "console_url": "optional direct link"}
+    {"n": 1, "title": "Short imperative. Give 6 to 12 of these, in the order a developer actually does them", "detail": "What the developer actually does and what to watch for.", "evidence": "...", "source": "url", "console_url": "optional direct link"}
   ],
   "scopes": [{"text": "How scopes work here, and which ones trigger extra scrutiny.", "evidence": "...", "source": "url"}],
   "review": [{"text": "What the review is, what triggers it, what they ask for, how long.", "evidence": "...", "source": "url"}],
-  "gotchas": [{"text": "The things that surprise people. Redirect URI rules, user caps, verification cliffs.", "evidence": "...", "source": "url"}],
+  "gotchas": [{"text": "Give 3 to 8 of these. The things that surprise people. Redirect URI rules, user caps, verification cliffs.", "evidence": "...", "source": "url"}],
   "blockers": [{"text": "What can stop you entirely, e.g. partner programme gating.", "evidence": "...", "source": "url"}],
   "agent_can_do": [{"text": "A step an automated agent could realistically complete or prepare.", "evidence": "inferred", "source": ""}],
   "you_must_do": [{"text": "A step that needs a human: legal entity, billing, a demo video, a signed agreement.", "evidence": "inferred", "source": ""}],
@@ -120,27 +146,27 @@ async def generate_guide(app_query: str, model: str | None = None) -> Guide:
         )
 
     model = model or DEFAULT_MODEL
+
+    # Step 1: ask where the docs probably are. Cheap, ungrounded, and a guess.
+    candidates = await _propose_sources(app_query, model, key)
+
+    # Step 2: actually fetch them. Whatever returns 200 is a page we have read.
+    pages = await retrieval.discover(app_query, candidates)
+    fetched = [p["url"] for p in pages]
+
+    # Step 3: write the guide from the real text, citing only what we fetched.
     prompt = (
         f"{SYSTEM_BRIEF}\n\n"
         f"The app or provider to research: {app_query!r}\n\n"
-        f"If that is a website rather than a product name, work out who the provider is first.\n\n"
+        f"Below is the ACTUAL TEXT of pages fetched from the web just now, each with "
+        f"its URL. These are the only sources you may cite. If a fact is not "
+        f"supported by this text, you may still include it, but it must be marked "
+        f"\"inferred\" or \"unverified\" with an empty source.\n\n"
+        f"{retrieval.as_context(pages)}\n\n"
         f"Return JSON in exactly this shape:\n{JSON_SHAPE}"
     )
 
-    payload: dict[str, Any] = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192},
-    }
-
-    url = GEMINI_URL.format(model=model)
-    async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
-        resp = await client.post(url, params={"key": key}, json=payload)
-
-    if resp.status_code != 200:
-        raise AgentFailed(f"Model call failed ({resp.status_code}): {resp.text[:400]}")
-
-    data = resp.json()
+    data = await _call(model, key, prompt, max_tokens=8192)
     text = _extract_text(data)
     if not text:
         raise AgentFailed("Model returned no text.")
@@ -155,15 +181,85 @@ async def generate_guide(app_query: str, model: str | None = None) -> Guide:
     guide.generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     guide.model = model
 
-    # Fold in any grounding URLs the model used but did not list itself.
-    for u in _grounding_urls(data):
-        if u not in guide.sources:
-            guide.sources.append(u)
-
+    guide.sources = fetched
+    _enforce_sources(guide, fetched)
     return guide
 
 
+def _enforce_sources(guide: Guide, fetched: list[str]) -> None:
+    """A claim may only be 'verified' if its source is a page we actually read.
+
+    Without this the model will happily attach a plausible-looking URL it never
+    opened, and the evidence label becomes decoration.
+    """
+    allowed = set(fetched)
+
+    def fix(obj) -> None:
+        if not getattr(obj, "text", "") and not getattr(obj, "title", ""):
+            return
+        src = (getattr(obj, "source", "") or "").strip()
+        if obj.evidence == "verified" and src not in allowed:
+            obj.evidence = "inferred" if src else "unverified"
+            obj.source = src if src in allowed else ""
+
+    for c in (guide.time_to_dev, guide.time_to_production, guide.cost):
+        fix(c)
+    for bucket in (guide.scopes, guide.review, guide.gotchas, guide.blockers,
+                   guide.agent_can_do, guide.you_must_do):
+        for c in bucket:
+            fix(c)
+    for s in guide.steps:
+        fix(s)
+
+
 # ---------------------------------------------------------------- helpers
+
+
+async def _call(model: str, key: str, prompt: str, max_tokens: int = 2048) -> dict[str, Any]:
+    """One model call, with backoff on the two transient failures that matter.
+
+    503 means the model is busy and 429 means the per-minute quota is full.
+    Both clear on their own within seconds, and failing a user's generation
+    because of either would be a bad reason to lose a result.
+    """
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
+    }
+    url = GEMINI_URL.format(model=model)
+    delays = (0, 3, 9, 20)
+    last = ""
+    async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+        for wait in delays:
+            if wait:
+                await asyncio.sleep(wait)
+            resp = await client.post(url, params={"key": key}, json=payload)
+            if resp.status_code == 200:
+                return resp.json()
+            last = f"{resp.status_code}: {resp.text[:220]}"
+            if resp.status_code not in (429, 503):
+                break
+    raise AgentFailed(f"Model call failed ({last})")
+
+
+async def _propose_sources(app_query: str, model: str, key: str) -> list[str]:
+    """Ask where the official docs live. These are guesses until we fetch them."""
+    prompt = (
+        f"List the most likely URLs of the OFFICIAL developer documentation for "
+        f"setting up an OAuth application with {app_query!r}.\n\n"
+        f"Include the developer console or app-creation page, the OAuth or "
+        f"authentication guide, the scopes or permissions reference, and any page "
+        f"about app review, verification or publishing.\n\n"
+        f"Return ONLY a JSON array of 6 to 10 URL strings, most likely first. "
+        f"No prose, no markdown fence."
+    )
+    try:
+        data = await _call(model, key, prompt, max_tokens=900)
+        text = _extract_text(data)
+    except AgentFailed:
+        return []
+    urls = re.findall(r"https?://[^\s\"',\]]+", text or "")
+    return [u.rstrip('.,);:"\'') for u in urls]
 
 
 def _extract_text(data: dict[str, Any]) -> str:

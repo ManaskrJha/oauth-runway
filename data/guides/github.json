@@ -157,6 +157,18 @@
   ],
   "review": [
     {
+      "text": "Registration is instant. No review, no approval, no waiting, confirmed by creating one.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "A GitHub Marketplace listing is a separate path with its own requirements, offered on the app page after creation. 'No approval needed' is true for building and using the app, not for being discoverable in the Marketplace.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
       "text": "For normal operation: none. Neither app type is reviewed, verified or approved by GitHub before external users can use it. Three approval-shaped things that do exist and get confused with a review.",
       "evidence": "verified",
       "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
@@ -178,6 +190,36 @@
     }
   ],
   "gotchas": [
+    {
+      "text": "The form says 'Redirect URIs', plural, and accepts up to 10. GitHub's own documentation calls it a single 'Authorization callback URL'. A developer following the docs will look for a field that is no longer named that.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "There is an 'Allow wildcard matching' option the documentation does not surface, which sends tokens to all subdomains and additional paths. GitHub attaches its own warning to it. Leave it off unless you control every possible match.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "'Expire user access tokens' is OFF by default, which means your tokens never expire. Turning it on is what gives you refresh tokens. This is a real security decision sitting behind an unchecked box most people scroll past.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "An 'Enable Device Flow' toggle exists on the creation form for logging in on devices without a browser.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
+    {
+      "text": "The client secret is NOT generated for you. The app page tells you that you need one to authenticate, and it does not exist until you explicitly create it.",
+      "evidence": "tested",
+      "source": "",
+      "tested_on": "2026-12-05"
+    },
     {
       "text": "THE CALLBACK URL MATCHING RULE IS NON-OBVIOUS AND CHANGED. With wildcard matching enabled, the host excluding subdomains and the port must match, and the path must be a subdirectory of the registered callback. For a registered https://example.com/path, these MATCH: https://example.com/path, https://example.com/path/subdir/other, and https://oauth.example.com/path. These FAIL: https://example.com/bar, https://example.com:8080/path, https://example.org. With wildcard matching off, the redirect must match the callback exactly. Loopback is special-cased: for a 127.0.0.1 callback you may vary the port, which is what makes desktop and CLI flows workable.",
       "evidence": "verified",
@@ -281,5 +323,6 @@
     "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
     "https://docs.github.com/en/developers/github-marketplace/requirements-for-listing-an-app"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "tested_on": "2026-12-05"
 }

@@ -1,6 +1,6 @@
 # OAuth Runway
 
-**How long until your integration can actually launch.**
+**Know what it takes to launch an integration before you build it.**
 
 A developer building an AI agent needs their users to connect an app. Before
 that can ship, they usually need their own OAuth app with the provider, and
@@ -22,6 +22,7 @@ exists, a source URL.**
 
 | Level | Means |
 |---|---|
+| `tested` | Someone went and did it, in a real account, on a stated date. Outranks documentation |
 | `verified` | Read in the provider's own documentation, source URL attached |
 | `inferred` | Reasoned from adjacent documentation or consistent reporting. The provider does not state it directly |
 | `unverified` | Could not be confirmed. Shown as a gap rather than quietly dropped or dressed up |
@@ -36,6 +37,61 @@ product. The labels are the product; the rest is formatting.
 
 It also forces an honest answer to the brief's actual question, *what can an
 agent do for you and where do you take over*. Every guide splits exactly that.
+
+## What happened when we actually did the setups
+
+On 5 December 2026 we registered a GitHub OAuth App, a Notion OAuth connection
+and a Notion API token connection in a live account, and wrote down every place
+the screen disagreed with the documentation. **Eighteen claims in the library
+now carry the `tested` label.** A sample:
+
+- GitHub's form says **"Redirect URIs", plural, up to 10.** GitHub's own docs
+  call it a single "Authorization callback URL".
+- GitHub's **"Expire user access tokens" is off by default**, so tokens never
+  expire unless you opt in. A real security decision behind an unchecked box.
+- GitHub does **not generate the client secret for you.** The page tells you that
+  you need one, and it does not exist until you create it.
+- Notion's UI says **"connection"**; its docs say **"integration"**. Same object.
+- Notion's **internal versus public model, which the docs describe, is gone.**
+  The real choice is API token versus OAuth, and that choice silently decides
+  whether you can ever list on the Marketplace.
+- Notion's **development workspace cannot be changed later.** Stated once, in
+  grey, with no warning styling.
+- **Agent capabilities exist only on the API token type**, which is the one
+  limited to a single workspace and barred from the Marketplace. If you are
+  building an agent, that constraint picks your auth method for you.
+- **Your own connections are invisible in Notion's page menu until you search.**
+  The default list shows Marketplace suggestions, so it looks like yours was
+  never created. We concluded exactly that, wrongly, before searching.
+
+No amount of reading documentation produces that list.
+
+## Live generation, and why it does its own retrieval
+
+The obvious build is Gemini with its hosted `google_search` grounding. That tool
+returns **HTTP 429 on the free tier**, while the same model answers fine without
+it, so the quota is on grounding specifically.
+
+Falling back to an ungrounded model was not an option. A model writing a setup
+guide from memory produces confident, fluent, unsourced text, which is the exact
+failure this product exists to prevent.
+
+So retrieval is done here instead, in three steps:
+
+1. **Ask the model where the documentation probably lives.** It is good at this,
+   and a URL it produces is a guess.
+2. **Fetch those URLs**, plus conventional roots (`developers.x`, `docs.x`,
+   `x/docs`), then follow one hop of doc-shaped links from whatever resolved.
+   Whatever returns 200 is now a page this server has read.
+3. **Hand the model the actual page text** with URLs attached, and tell it to
+   write the guide citing only what it was given.
+
+Then `_enforce_sources` downgrades any claim whose source is not in the fetched
+set. **The product cannot cite a page it did not open.**
+
+The result is better provenance than hosted grounding would have given, because
+every citation is a page this server fetched and can fetch again. Typical run:
+8 pages fetched, 25 to 30 seconds, 74 to 92% source-backed.
 
 ## Scope, and why this slice
 
@@ -131,8 +187,8 @@ overstating what it did. Those rows are triage for a human, not a verdict.
   tier.** A database would fix it and was not worth it for this.
 - **`weak` is not graded.** It groups "the claim drifted from its source" with
   "the page is JavaScript rendered", which are very different problems.
-- **No auth, no rate limiting.** The generate endpoint is open. Fine for a
-  take home, not for anything real.
+- **Rate limited, not authenticated.** Six generations per IP per hour, so one
+  visitor cannot drain the day's quota. There is no login.
 - **The agent can read about a setup process. It cannot perform one.** Nothing
   here has actually created an OAuth app end to end, and the guides say so in
   the "you have to do yourself" section rather than implying otherwise.
