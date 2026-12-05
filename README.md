@@ -209,6 +209,3 @@ The next three things, in order:
    The gap between those two is the most valuable thing this product could own.
 
 ---
-
-Built for the Composio APM Integrations take home.
-Starting point for the problem: Composio's managed OAuth app directory, https://composio.dev
