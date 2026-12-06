@@ -77,9 +77,10 @@
       "n": 7,
       "title": "Until you do, the \"Request advanced access\" button stays disabled, and the call must be within 30 days of subm",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 9,
@@ -122,8 +123,9 @@
   "review": [
     {
       "text": "\"If your app will be used by anyone without a Role on the app or a role in a Business that has claimed the app, it must first undergo App Review.\" \"we will test your app to verify that it actually uses the permissions and features you are requesting.\" A human reviewer installs/uses your app against your screencast and test credentials. per-permission written justification, per-permission screen recording, test user credentials, privacy policy URL, 1024x1024 icon, app category and purpose. Business Verification (mandatory for Advanced Access since Feb 1 2023), plus Data Handling Questions answered after verification. \"You should receive a decision within a week\"; other official pages state 1-5 business days, often 2-3, longer during peak periods, platform launches or holidays. 3 concurrent submissions and 15 submissions per rolling 30 days.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"If we can't access your app for any reason, your entire submission will be rejected\" - this is the number one killer.",
@@ -157,8 +159,9 @@
     },
     {
       "text": "Also on the permissions reference: \"Selecting unneeded permissions is a common reason for rejection during app review.\" an annual Data Protection Assessment questionnaire (\"an annual requirement for apps accessing certain types of data\"), with a 60-day window to complete and loss of platform access if missed, plus an annual Data Use Checkup where an app admin \"must certify that your app still accesses our APIs and uses our products and data in compliance.\" I could NOT confirm an appeals process or resubmission limits beyond the 3/15 caps - the App Review FAQ page returned only navigation chrome to me.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "gotchas": [
@@ -175,8 +178,9 @@
     },
     {
       "text": "you cannot request Advanced Access until you have made a successful live API call with that exact permission, within the last 30 days. You must ship a working integration before you can ask permission to ship it.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "Strict Mode demands an exact match \"including all parameters, with the exception of the optional state parameter.\" Dynamic callback URLs do not work. The doc's own workaround: \"use the state parameter to pass back the dynamic information to a limited number of redirect URIs.\".",
@@ -289,11 +293,11 @@
     "https://www.facebook.com/business/help/2058515294227817"
   ],
   "generated_by": "seeded",
-  "last_checked": "2026-12-06",
   "aliases": [
     "meta",
     "facebook",
     "instagram",
     "fb"
-  ]
+  ],
+  "last_checked": "2026-12-06"
 }

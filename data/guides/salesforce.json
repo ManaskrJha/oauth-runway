@@ -6,17 +6,17 @@
   "time_to_dev": {
     "text": "15 to 45 minutes inside an org you control",
     "evidence": "verified",
-    "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+    "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
   },
   "time_to_production": {
     "text": "Own org, same day. AppExchange listing, months and a paid review",
     "evidence": "verified",
-    "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+    "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
   },
   "cost": {
     "text": "Free for your own org. AppExchange security review is paid",
     "evidence": "inferred",
-    "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+    "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
   },
   "where_to_start": "Salesforce Setup inside your own org: Setup -> Quick Find 'App Manager' -> App Manager -> 'New External Client App' button. For credential retrieval the screen is Setup -> 'External Client App Manager' -> your app -> Settings tab -> OAuth Settings -> 'Consumer Key and Secret'. A free Developer Edition org is the normal starting environment; the usual URL is https://developer.salesforce.com/signup ",
   "console_url": "https://developer.salesforce.com/signup",
@@ -26,7 +26,7 @@
       "title": "START HERE - THE BIG CHANGE MOST GUIDES MISS",
       "detail": "do not create a 'Connected App'. 9) and repeated verbatim in the REST API Developer Guide (p.6): 'Connected apps creation is restricted as of Spring '26. You can continue to use existing connected apps during and after Spring '26. However, we recommend using external client apps instead. If you must continue creating connected apps, contact Salesforce Support.' The DX Guide adds: 'Creating connected apps is now disabled by default, because connected apps are being deprecated. If you need to create a connected app, Salesforce Customer Support must enable an org perm in your org. This is a one-time process per org.' PATH A - EXTERNAL CLIENT APP VIA SETUP UI.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -34,7 +34,7 @@
       "title": "Log in to the org you want the app registered in (Developer Edition org, sandbox, or your production org).",
       "detail": "",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -42,7 +42,7 @@
       "title": "Setup -> Quick Find box -> type 'App Manager' -> click App Manager.",
       "detail": "",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -50,7 +50,7 @@
       "title": "Click 'New External Client App'.",
       "detail": "",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -58,7 +58,7 @@
       "title": "Fill in basic info",
       "detail": "external client app name, contact email address.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -66,7 +66,7 @@
       "title": "Under 'API (Enable OAuth Settings)', click 'Enable OAuth'.",
       "detail": "",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -74,7 +74,7 @@
       "title": "Under 'App Settings', enter the Callback URL",
       "detail": "This is the OAuth redirect_uri. Example from the official doc for local CLI work: http://localhost:1717/OauthRedirect.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -82,7 +82,7 @@
       "title": "In the 'OAuth Scopes' section select the scopes you need",
       "detail": "The doc's worked example selects: 'Manage user data via APIs (api)', 'Manage user data via Web browsers (web)', 'Perform requests at any time (refresh_token, offline_access)'.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -90,7 +90,7 @@
       "title": "Optional, for server-to-server",
       "detail": "in 'Flow Enablement' select 'Enable JWT Bearer Flow', then 'Upload Files' and upload your certificate (e.g. server.crt).",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -98,7 +98,7 @@
       "title": "Click 'Create'",
       "detail": "The doc warns the app is created but 'you must further configure the external client app'.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -106,7 +106,7 @@
       "title": "Click 'Edit' -> 'Policies' tab -> 'OAuth Policies'",
       "detail": "In 'Plugin Policies' set 'Permitted Users' to either self-authorize or 'Admin approved users are pre-authorized'. If you choose pre-authorized, in 'App Policies' select the profiles and permission sets that are allowed to use the app.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     },
     {
@@ -114,7 +114,7 @@
       "title": "Still on Policies, under 'App Authorization' -> 'OAuth Policies', set 'Expire refresh token after a specific t",
       "detail": "",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
       "console_url": ""
     }
   ],
@@ -122,158 +122,158 @@
     {
       "text": "Salesforce does NOT run a Google-style sensitive/restricted-scope review. There is no scope approval queue. Scrutiny is applied by three other mechanisms instead: the org admin's permitted-users policy, org-level API Access Control, and (for distributed packages) the security review.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "FULL OFFICIAL SCOPE LIST, Basic (identity URL service), Api (logged-in user's account over the APIs), Web (use the access_token on the web, includes Visualforce), Full ('Allows access to all data accessible by the logged-in user'), Chatter (Connect REST API only), CustomApplications, RefreshToken (same as OfflineAccess), OpenID, Profile, Email, Address, Phone, OfflineAccess, CustomPermissions, Wave (Analytics REST API), Eclair (Analytics Charts Geodata), Pardot, Lightning (hybrid app token flow), Content, CDPIngest, CDPProfile, CDPQuery, Chatbot, CDPSegment, CDPIdentityResolution, CDPCalculatedInsight, SFApiPlatform, Interaction, EinsteinGPT, PwdlessLogin, ForgotPassword, UserRegistration, MCP (Model Context Protocol), SCRT (Service Cloud Real-Time).",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "The UI labels differ from the metadata names and that trips people up. 'Manage user data via APIs (api)', 'Manage user data via Web browsers (web)', 'Perform requests at any time (refresh_token, offline_access)'.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "WHICH ONES ATTRACT SCRUTINY: 'Full' is the one to avoid - the official description is literally 'access to all data accessible by the logged-in user', and enterprise admins routinely refuse it. That admins push back on Full is RefreshToken/OfflineAccess is the one that changes your operational burden, because it pulls you into the mandatory ISV refresh-token controls (rotation, 30-day idle TTL, IP allowlist). PwdlessLogin, ForgotPassword and UserRegistration are explicitly documented as for internal integration users on headless identity APIs, not for general third-party apps.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "Scopes are also constrained at runtime by two separate policies you set on the app: permittedUsersPolicyType (AdminApprovedPreAuthorized means no user can self-authorize - an admin must assign a profile or permission set first) and ipRelaxationPolicyType. Both.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     }
   ],
   "review": [
     {
       "text": "NO REVIEW for internal / local apps. nothing gates an External Client App you create in your own org. The gatekeeper is the customer's own admin (permitted-users policy, profiles/permission sets), not Salesforce.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "REVIEW REQUIRED to distribute. 'To distribute managed packages, Salesforce Platform API solutions, or Marketing Cloud Engagement API solutions on AgentExchange, they must pass our security review.' What it involves: a Salesforce Product Security team does black-box manual testing plus required automated scans, using a Developer Edition org you hand over with the exact package version installed, plus your documentation. You must supply Checkmarx Source Code Scanner reports and Salesforce Code Analyzer results, and document any false positives with an explanation.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "TIMEFRAMES: Security Review Operations verifies the submission is complete = 1-2 weeks. Product Security tests your solution the first time = 3-4 weeks. Product Security tests a resubmission that shows progress = 2-3 weeks. A second place in the same guide says 'After we verify your submission, the review process takes up to 4 weeks.'.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "WHAT COMMONLY FAILS: 'Applicants who don't test beforehand rarely pass and must resubmit after addressing security vulnerabilities identified during a review. Resubmitting significantly delays the solution publishing process.' Also verified: the review is 'a black-box, time-limited process. We can't list every instance of a security issue. Interpret the security review findings as representative examples of the types of issues you must fix' - meaning a pass report is not an exhaustive bug list and you are expected to generalise fixes.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "IT RECURS. 'we conduct periodic security re-reviews of AgentExchange solutions. These reviews are similar in scope to an initial security review, and they include automated and manual testing. In both cases, security review fees apply.' Which solutions get picked is risk-based: 'To identify which listed solutions are due for re-review, we consider potential risk and the amount of time since the solution was listed. If your solution shows significant change, it's likely that we require a re-review.' Missing one is fatal: 'if we miss a re-review, the security review approval expires for all versions of the solution' and you must 'create a new version and submit it' to relist. Exact cadence in months/years is NOT STATED in the guide - I could not confirm it.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "APPEALS AND NO-COST PATHS: no charge to ask for a second look at verification feedback, no charge to resubmit a returned (not yet tested) submission, no fee for Salesforce to evaluate a false-positives report. There IS a fee to retest a remediated solution.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     }
   ],
   "gotchas": [
     {
       "text": "THE BIGGEST ONE: every tutorial, blog post and Stack Overflow answer tells you to create a 'Connected App'. You now cannot. 'Connected apps creation is restricted as of Spring '26' and 'Creating connected apps is now disabled by default. Salesforce Customer Support must enable an org perm in your org. This is a one-time process per org.' If your product generates Salesforce guides and it says 'Setup -> App Manager -> New Connected App', it is wrong as of Feb 2026.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "BUT connected apps are still mandatory for one specific case. 'If you're authorizing a Dev Hub org and plan to create scratch orgs or sandboxes with the org create scratch|sandbox commands, then you must create a connected app instead of an external client app.' So the deprecated thing is still required for CI setups. This is the kind of contradiction a naive agent will flatten.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "PKCE is ON BY DEFAULT for External Client Apps and connected apps were not. 'If set to true (default) Proof Key for Code for Exchange (PKCE) is required.' Code that worked against a connected app will break against an ECA unless you implement PKCE.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "FOUR MANDATORY ISV SECURITY CONTROLS WITH A DEADLINE THAT HAS ALREADY PASSED. OAuth PKCE, OAuth Refresh Token Rotation, Refresh Token Idle TTL, Refresh Token IP Allowlist - all with 'Compliance Due Date: May 11, 2026'. Applies to 'any Connected App or External Client App (ECA) that is included or used in connection with a Partner Application, provided or created by the Partner, and in use by more than two customer production orgs.' Penalty, quoted: 'Failure to comply may result in the Partner Application's AgentExchange de-listing and/or Salesforce's temporary or permanent suspension of the Partner Application's interoperation with Salesforce's services.' And once you self-attest, 'the security controls are locked and can't be disabled.' Today is Dec 2026, so this is live and enforced, not upcoming.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "THE REFRESH TOKEN IP ALLOWLIST HAS A HARD CAP AND A TRAP. 'A total of 256 IP addresses are allowed across all IP ranges' and 'Enable this feature only if your CA/ECA uses a callback URL that is not a: Localhost, Salesforce org, Custom URL scheme'. Also: 'avoid configuring multiple callback URLs that have a mixed purpose.'.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "REFRESH TOKENS DIE AFTER 30 DAYS IDLE once the control is on. 'Salesforce invalidates the idle refresh token after 30 days', idle TTL resets on each use, and you can pre-emptively refresh before day 30 to stay alive.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "GETTING YOUR CLIENT SECRET REQUIRES AN EMAILED CODE, EVERY TIME. 'The Verify Your Identity web page opens. Check your email for a verification code.' People automating setup get stuck here.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "YOUR CUSTOMER'S SALESFORCE EDITION CAN BLOCK YOU ENTIRELY. 'API access isn't normally supported in Group and Professional Edition orgs. However, after your app passes the security review, you're eligible to use some APIs' - and you then need either a client ID API token or connected-app consumer allowlisting from Salesforce. Bulk API 2.0 stays unavailable in those editions regardless.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "API ACCESS CONTROL CAN SILENTLY LOCK YOU OUT OF A CUSTOMER ORG. enableAdminApprovedAppsOnly: 'If false (default), any connected app can call the Salesforce API. If true, only apps that have been approved or installed by the admin can call the Salesforce API.' Security-conscious enterprises turn this on. Your OAuth flow will succeed and your API calls will fail.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "'Admin approved users are pre-authorized' means zero users can connect until an admin assigns a profile or permission set.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "THE GLOBAL OAUTH SETTINGS FILE MUST NOT GO IN GIT. the.ecaGlblOauth file holds consumerKey and consumerSecret and the guide says it 'can't be packaged and must not be added to source control.'.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "SUBMIT MAJOR/MINOR VERSIONS, NOT PATCHES. 'You can submit a patch version of your solution for review, but we don't recommend it. With patches, security review inheritance is limited. To maximize inheritance, submit only major and minor versions, such as 1.0.0 and 1.1.0.'.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     }
   ],
   "blockers": [
     {
       "text": "Creating a Connected App now requires a Salesforce Customer Support ticket to enable a one-time org permission.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "Using the Metadata API for External Client Apps requires 'Opt in to External Client Apps' and 'Allow Access to OAuth Consumer Secrets via Metadata API' to be enabled in Setup first, plus the 'View External Client Apps Consumer Secrets in Metadata' user permission.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "Listing on AppExchange/AgentExchange is partner-program gated: you must enroll the solution in the ISV Partner Program, sign the Partner Application Distribution Agreement (PADA), certify Lightning Ready, connect your packaging org to the Partner Console and create a provider profile before you can submit.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "Selling to Group or Professional Edition customers is blocked until you pass security review and obtain an API token or connected-app consumer allowlisting.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "An ISV app in more than two customer production orgs that has not implemented the four security controls faces de-listing or suspension (deadline was May 11, 2026).",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "A missed periodic re-review expires approval for ALL versions and de-lists you; relisting requires a brand new version and a new submission.",
       "evidence": "verified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     },
     {
       "text": "For individuals: nothing blocks you from building and shipping an internal-use or single-customer integration. There is no review at all on that path.",
       "evidence": "unverified",
-      "source": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
+      "source": "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf"
     }
   ],
   "agent_can_do": [
@@ -306,17 +306,18 @@
     }
   ],
   "sources": [
-    "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
+    "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_security_impl_guide.pdf",
     "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/api_rest.pdf",
     "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/sfdx_dev.pdf",
     "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/api_meta.pdf",
     "https://resources.docs.salesforce.com/262/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
     "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/partners/readiness/the_appexchange_starter_pack_for_isvs.pdf",
+    "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-oauth-and-connected-apps.html",
     "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_create.htm"
   ],
   "generated_by": "seeded",
-  "last_checked": "2026-12-06",
   "aliases": [
     "sfdc"
-  ]
+  ],
+  "last_checked": "2026-12-06"
 }

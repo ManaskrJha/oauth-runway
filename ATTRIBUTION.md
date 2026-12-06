@@ -4,9 +4,10 @@ Every claim labelled `verified` was checked against the page it cites. A claim k
 
 | Outcome | Count |
 |---|---|
-| demoted, page does not support | 118 |
-| kept verified | 74 |
+| demoted, page does not support | 123 |
+| kept verified | 70 |
 | unreachable, left alone | 31 |
+| dead source | 2 |
 
 Pages that could not be reached are left untouched. Unreachable is not the same as unsupported.
 
@@ -24,6 +25,10 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: Free
   - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
   - looked for:  | found: none
+- **GitHub / scopes[6]** demoted
+  - claim: TOKEN LIFETIMES: GitHub App installation access tokens are short-lived, expiring after one hour, obtained by signing a JWT with your private key. OAut
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: github, tokens, token, access, expiring | found: github, tokens, token, access, expiring, default
 - **GitHub / review[2]** demoted
   - claim: For normal operation: none. Neither app type is reviewed, verified or approved by GitHub before external users can use it. Three approval-shaped thing
   - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
@@ -48,6 +53,10 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: STORE THE PRIVATE KEY PROPERLY. GitHub App server-to-server auth is JWT-signed with a downloaded PEM; there is no way to re-download it, only to gener
   - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
   - looked for: store, private, properly, github, server-to-server | found: private, github
+- **Google / time_to_production** demoted
+  - claim: Days if non-sensitive. 6 to 12 weeks for restricted Gmail or Drive
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: 6 to 12 weeks, non-sensitive, weeks, restricted, gmail | found: non-sensitive, restricted
 - **Google / scopes[1]** demoted
   - claim: The tier assignment is the whole game, and the split is counterintuitive. google.com/workspace/gmail/api/auth/scopes and./drive/api/guides/api-specifi
   - cited: https://support.google.com/cloud/answer/13463073
@@ -64,6 +73,10 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: SEVEN-DAY TOKENS IN TESTING. While publishing status is Testing with External user type, refresh tokens expire 7 days after consent. Teams build for a
   - cited: https://support.google.com/cloud/answer/13463073
   - looked for: tokens, testing, seven-day, publishing, status | found: none
+- **Google / gotchas[2]** demoted
+  - claim: BRAND VERIFICATION RESULTS EXPIRE IN 7 DAYS. 'Compliant verification results are valid for 7 days. If you don't publish within that timeframe, the sta
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: verification, results, brand, expire, compliant | found: verification, brand, compliant, publish
 - **Google / gotchas[3]** demoted
   - claim: EDITING BRANDING MID-REVIEW FAILS THE REVIEW. Changing app name, logo or URLs while a review is active is a named failure cause. Freeze your branding 
   - cited: https://support.google.com/cloud/answer/13463073
@@ -200,10 +213,22 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: Free to submit
   - cited: https://developers.facebook.com/docs/development/create-an-app
   - looked for: submit | found: submit
+- **Meta / Facebook / review[0]** demoted
+  - claim: "If your app will be used by anyone without a Role on the app or a role in a Business that has claimed the app, it must first undergo App Review." "we
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: you should receive a decision within a week, app review, business verification, advanced access, data handling questions | found: app review, business verification, business, credentials
+- **Meta / Facebook / review[7]** demoted
+  - claim: Also on the permissions reference: "Selecting unneeded permissions is a common reason for rejection during app review." an annual Data Protection Asse
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: data protection assessment, data use checkup, app review, annual, permissions | found: app review, permissions, review, reference
 - **Meta / Facebook / gotchas[1]** demoted
   - claim: a LinkedIn-style trap also exists here via the icon - your 1024x1024 app icon must contain no Meta trademarks.
   - cited: https://developers.facebook.com/docs/development/create-an-app
   - looked for: linkedin-style, exists, contain, trademarks | found: none
+- **Meta / Facebook / gotchas[2]** demoted
+  - claim: you cannot request Advanced Access until you have made a successful live API call with that exact permission, within the last 30 days. You must ship a
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: advanced access, permission, request, advanced, access | found: permission, request, access
 - **Meta / Facebook / gotchas[3]** demoted
   - claim: Strict Mode demands an exact match "including all parameters, with the exception of the optional state parameter." Dynamic callback URLs do not work. 
   - cited: https://developers.facebook.com/docs/development/create-an-app
@@ -240,6 +265,10 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: Under Facebook Login > Settings add your callback to "Valid OAuth redirect URIs" Strict Mode "requires an exact match from your Valid OAuth redirect U
   - cited: https://developers.facebook.com/docs/development/create-an-app
   - looked for: valid oauth redirect uris, also turn on, under facebook login, strict mode, oauth | found: redirect
+- **Meta / Facebook / step 7** demoted
+  - claim: Until you do, the "Request advanced access" button stays disabled, and the call must be within 30 days of subm
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: request advanced access, until, request, advanced, access | found: request, access, button
 - **Meta / Facebook / step 12** demoted
   - claim: say whether users can sign in with Meta auth, and supply working test instructions and credentials Explicitly: "Do not include your personal Meta Tech
   - cited: https://developers.facebook.com/docs/development/create-an-app
@@ -292,18 +321,6 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: Sign in with Slack: the current implementation uses the OpenID Connect scopes openid, profile and email, not the legacy identity.* scopes. Legacy mapp
   - cited: https://docs.slack.dev/quickstart
   - looked for: identity.basic, identity.email, identity.avatar, identity.team, identity | found: slack
-- **Slack / review[1]** demoted
-  - claim: Installed on at least 10 active workspaces (active = used within the past 28 days) and at least 20 monthly active users. Security and compliance partn
-  - cited: https://docs.slack.dev/quickstart
-  - looked for: active, least, installed, workspaces, within | found: none
-- **Slack / review[3]** demoted
-  - claim: Tested end to end on non-development workspaces, including install, setup, uninstall. Stage 1, Preliminary review: up to 10 business days. Checks list
-  - cited: https://docs.slack.dev/quickstart
-  - looked for: salesforce.com, review, slack, security, functionality | found: slack
-- **Slack / gotchas[0]** demoted
-  - claim: The 10 workspace / 20 MAU wall is the whole game, and it is new. as of July 2026 you need 10 active workspaces and 20 monthly active users before you 
-  - cited: https://docs.slack.dev/quickstart
-  - looked for: distribution, active, workspace, whole, workspaces | found: workspace
 - **Slack / gotchas[1]** demoted
   - claim: Unlisted distribution is the actual answer for most people and almost nobody knows it exists. activating public distribution gives you a shareable ins
   - cited: https://docs.slack.dev/quickstart
@@ -336,6 +353,10 @@ Pages that could not be reached are left untouched. Unreachable is not the same 
   - claim: Enterprise Grid is a separate shape of problem. and may need an Org Owner or Org Admin, and that Enterprise org support is listed as a distribution pr
   - cited: https://docs.slack.dev/quickstart
   - looked for: enterprise grid, org owner, org admin, enterprise, separate | found: enterprise
+- **Slack / blockers[0]** demoted
+  - claim: Fewer than 10 active workspaces or fewer than 20 monthly active users: you cannot submit to the Marketplace at all. No exception except security and c
+  - cited: https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide
+  - looked for: fewer, active, workspaces, monthly, users | found: active, workspaces, users, submit, marketplace
 - **Slack / step 2** demoted
   - claim: Go to https://api.slack.com/apps, sign in, create an app Choose 'From scratch' (name + development workspace) or 'From an app manifest'. paste the man
   - cited: https://api.slack.com/apps

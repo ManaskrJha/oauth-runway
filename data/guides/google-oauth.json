@@ -10,8 +10,9 @@
   },
   "time_to_production": {
     "text": "Days if non-sensitive. 6 to 12 weeks for restricted Gmail or Drive",
-    "evidence": "verified",
-    "source": "https://support.google.com/cloud/answer/13463073"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "cost": {
     "text": "Free unless you need restricted scopes, then a paid CASA assessment",
@@ -194,8 +195,9 @@
     },
     {
       "text": "BRAND VERIFICATION RESULTS EXPIRE IN 7 DAYS. 'Compliant verification results are valid for 7 days. If you don't publish within that timeframe, the status will change to Need to re-verify.' You can pass and then lose it by not acting.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "EDITING BRANDING MID-REVIEW FAILS THE REVIEW. Changing app name, logo or URLs while a review is active is a named failure cause. Freeze your branding before submitting.",
@@ -315,7 +317,6 @@
     "https://www.appdefensealliance.org/certification/authorized-labs"
   ],
   "generated_by": "seeded",
-  "last_checked": "2026-12-06",
   "aliases": [
     "google",
     "gmail",
@@ -323,5 +324,6 @@
     "drive",
     "google-drive",
     "google-cloud"
-  ]
+  ],
+  "last_checked": "2026-12-06"
 }

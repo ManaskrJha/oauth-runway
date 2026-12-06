@@ -124,9 +124,9 @@
       "title": "Exchange the authorization code at POST https://api.x.com/2/oauth2/token - FAST",
       "detail": "'The auth_code has a time limit of 30 seconds. You will have to exchange it with an access token within 30 seconds, or the auth_code will expire.'.",
       "evidence": "inferred",
-      "source": "https://api.x.com/2/oauth2/token",
+      "source": "",
       "console_url": "https://api.x.com/2/oauth2/token",
-      "source_note": "Source returned HTTP 404 on last check; downgraded from verified."
+      "source_note": "Source returned HTTP 404."
     }
   ],
   "scopes": [
@@ -336,12 +336,13 @@
     "https://docs.x.com/enterprise-api/getting-started/pricing.md",
     "https://docs.x.com/forms/enterprise-api-interest.md",
     "https://docs.x.com/exhibit.md",
-    "https://docs.x.com/x-api/fundamentals/rate-limits.md"
+    "https://docs.x.com/x-api/fundamentals/rate-limits.md",
+    "https://developer.x.com/en/products/x-api"
   ],
   "generated_by": "seeded",
-  "last_checked": "2026-12-06",
   "aliases": [
     "x",
     "twitter"
-  ]
+  ],
+  "last_checked": "2026-12-06"
 }

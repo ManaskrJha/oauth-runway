@@ -104,9 +104,9 @@
       "title": "Exchange the code",
       "detail": "POST to https://api.notion.com/v1/oauth/token with HTTP Basic auth using base64(CLIENT_ID:CLIENT_SECRET), body containing the code, grant_type=authorization_code and redirect_uri. it is required if you included it as a query param on the authorize request, required if your connection settings hold more than one redirect URI, and otherwise not allowed. That tri-state is a real source of confusing 400s.",
       "evidence": "inferred",
-      "source": "https://api.notion.com/v1/oauth/token",
+      "source": "",
       "console_url": "https://api.notion.com/v1/oauth/token",
-      "source_note": "Source returned HTTP 400 on last check; downgraded from verified."
+      "source_note": "Source returned HTTP 400."
     },
     {
       "n": 11,
@@ -415,10 +415,12 @@
     "https://developers.notion.com/reference/capabilities",
     "https://developers.notion.com/reference/request-limits",
     "https://developers.notion.com/docs/getting-started",
-    "https://www.notion.com/help/enterprise-connection-settings"
+    "https://www.notion.com/notiondevs/Notion-Integration-Gallery-Best-Practices-997825927fd6473e89617ce0c329145c",
+    "https://www.notion.com/help/enterprise-connection-settings",
+    "https://www.notion.com/lp/technology-partner-program"
   ],
   "generated_by": "seeded",
   "tested_on": "2026-12-05",
-  "last_checked": "2026-12-06",
-  "aliases": []
+  "aliases": [],
+  "last_checked": "2026-12-06"
 }

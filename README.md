@@ -168,13 +168,23 @@ Run against the library:
 
 | Outcome | Count |
 |---|---|
-| kept `verified` | 74 |
-| demoted, cited page does not support the claim | **118** |
+| kept `verified` | 70 |
+| demoted, cited page does not support the claim | **123** |
 | unreachable, left untouched | 31 |
+| dead source | 2 |
 
-**61% of the verified claims did not survive.** Confidence fell everywhere:
-Google 46% to 34%, Slack 77% to 51%, LinkedIn 78% to 51%. Those numbers are
+**64% of the verified claims did not survive.** Confidence fell everywhere:
+Google 46% to 32%, Slack 77% to 56%, LinkedIn 78% to 51%. Those numbers are
 worse and they are true, which is the trade this product exists to make.
+
+The first version of the checker still missed the exact claim the reviewer had
+named. "6 to 12 weeks for restricted Gmail" passed, because the cited page does
+contain "restricted", "Gmail" and "Drive". It contains "weeks" zero times.
+
+Term matching cannot check a number, and the number is the part a developer
+plans around. So the checker now also requires that **every quantity a claim
+asserts appears on the page it cites**. That one rule caught the headline claim
+on the hardest guide, which is now `inferred` with no source, where it belongs.
 
 Full output in [ATTRIBUTION.md](ATTRIBUTION.md).
 

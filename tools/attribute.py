@@ -93,6 +93,42 @@ def page_text(html: str) -> str:
     return re.sub(r"\s+", " ", t).lower()
 
 
+# A duration or a price is the part of a claim a developer actually plans
+# around, and it is exactly the part term matching cannot check. "6 to 12 weeks
+# for restricted Gmail" passed the first version of this because the cited page
+# does contain "restricted", "Gmail" and "Drive". It contains "weeks" zero
+# times. If a claim asserts a number, that number has to be on the page.
+QUANTITY = re.compile(
+    r"(\d{1,4})\s*(?:to|-|–|or)?\s*(\d{1,4})?\s*"
+    r"(minutes?|hours?|days?|weeks?|months?|years?|usd|dollars?|%)",
+    re.I,
+)
+
+
+def quantities(text: str) -> list[tuple[str, str]]:
+    out = []
+    for m in QUANTITY.finditer(text or ""):
+        unit = m.group(3).lower().rstrip("s")
+        for num in (m.group(1), m.group(2)):
+            if num:
+                out.append((num, unit))
+    return out
+
+
+def quantity_supported(body: str, claim: str) -> bool:
+    """Every number-plus-unit in the claim must be findable on the page."""
+    qs = quantities(claim)
+    if not qs:
+        return True          # nothing quantitative asserted, nothing to check
+    for num, unit in qs:
+        if not re.search(rf"\b{re.escape(num)}\b[^.]{{0,40}}{re.escape(unit)}", body, re.I):
+            if unit not in body:
+                return False
+            if not re.search(rf"\b{re.escape(num)}\b", body):
+                return False
+    return True
+
+
 def supports(body: str, claim: str) -> tuple[bool, list[str], list[str]]:
     """Does this page plausibly contain this claim? Conservative by design."""
     terms = distinctive(claim)
@@ -101,7 +137,12 @@ def supports(body: str, claim: str) -> tuple[bool, list[str], list[str]]:
     hits = [t for t in terms if t in body]
     # At least a third of the distinctive terms, and never fewer than two.
     need = max(2, (len(terms) + 2) // 3)
-    return len(hits) >= need, terms, hits
+    if len(hits) < need:
+        return False, terms, hits
+    # And if it asserts a number, the number has to be there too.
+    if not quantity_supported(body, claim):
+        return False, terms + ["<quantity not on page>"], hits
+    return True, terms, hits
 
 
 def main() -> None:

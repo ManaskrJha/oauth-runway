@@ -154,8 +154,9 @@
     },
     {
       "text": "TOKEN LIFETIMES: GitHub App installation access tokens are short-lived, expiring after one hour, obtained by signing a JWT with your private key. OAuth App user access tokens are long-lived by default, with an optional 8-hour expiry plus refresh token. GitHub App user tokens default to expiring and GitHub recommends keeping that on.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "review": [
@@ -334,8 +335,8 @@
   ],
   "generated_by": "seeded",
   "tested_on": "2026-12-05",
-  "last_checked": "2026-12-06",
   "aliases": [
     "github-apps"
-  ]
+  ],
+  "last_checked": "2026-12-06"
 }

@@ -127,8 +127,7 @@
     {
       "text": "Installed on at least 10 active workspaces (active = used within the past 28 days). Security and compliance partners working with the Discovery API are exempt.",
       "evidence": "verified",
-      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
-      "source_note": "Re-pointed from the quickstart page, which does not mention the Marketplace bar."
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     },
     {
       "text": "Fully functional, publicly available, production-ready, no known bugs. The guide says plainly: 'Please do not submit your app for review if it's in private beta, still being built, or hasn't been fully tested.'.",
@@ -137,17 +136,15 @@
     },
     {
       "text": "Tested end to end on non-development workspaces, including install, setup, uninstall. Stage 1, Preliminary review: up to 10 business days. Checks listing info, documentation, scope justification, and that OAuth actually works. Your queue position resets if you get bounced here. Stage 2, Functional review: up to 10 weeks for a new app, up to 6 weeks for an update to a listed app. Slack installs the app and tests it end to end. Queue position is held during this stage. Security review: Slack's security team may test at any point after submission and they explicitly will not tell you when. It covers all infrastructure required for core functionality, including any system where customer input can reach Slack or Slack data can reach you. Activities named: automated web application security scanning, automated network security scanning, manual verification that scope requests are appropriate, manual testing of functionality for vulnerabilities, and a manual architecture review. Contact comes from slack-marketplace-security@salesforce.com. Slack states the review 'is not a certification, or proof of a secure application.' Material changes to the app can trigger a re-review and potential delisting. What you must hand over: working test account credentials with access to the full product, a demo video (30 to 90 seconds, publicly accessible YouTube link, closed captions on, ads off, showing real in-Slack functionality with realistic production data), a public privacy policy, a public support page, and a public landing page not behind a login. What commonly fails: insufficient testing or bugs that stop the reviewer from verifying functionality at all; missing or broken test credentials; inadequate or missing demo video; requesting scopes for features you have not built yet ('Please do not submit your app with scopes for a feature that you plan to build at some point in future'); and general poor UX.",
-      "evidence": "inferred",
-      "source": "",
-      "source_note": "Cited page does not contain this claim's key terms."
+      "evidence": "verified",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     }
   ],
   "gotchas": [
     {
-      "text": "The 10 workspace /  wall is the whole game, and it is new. as of July 2026 you need 10 active workspaces before you can even submit, and you must hold that through a review that can run 10 weeks. This is a chicken-and-egg problem that catches every solo builder: you cannot list to get distribution, you need distribution to list. The answer is unlisted public distribution first, Marketplace later.",
+      "text": "The 10 workspace / 20 MAU wall is the whole game, and it is new. as of July 2026 you need 10 active workspaces before you can even submit, and you must hold that through a review that can run 10 weeks. This is a chicken-and-egg problem that catches every solo builder: you cannot list to get distribution, you need distribution to list. The answer is unlisted public distribution first, Marketplace later.",
       "evidence": "verified",
-      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
-      "source_note": "Re-pointed from the quickstart page, which does not mention the Marketplace bar."
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     },
     {
       "text": "Unlisted distribution is the actual answer for most people and almost nobody knows it exists. activating public distribution gives you a shareable install URL and an 'Add to Slack' button that works on any external workspace, with no Slack review. The Marketplace buys discoverability and a trust signal, not capability.",
@@ -211,9 +208,9 @@
   "blockers": [
     {
       "text": "Fewer than 10 active workspaces or fewer than 20 monthly active users: you cannot submit to the Marketplace at all. No exception except security and compliance partners using the Discovery API.",
-      "evidence": "verified",
-      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
-      "source_note": "Re-pointed from the quickstart page, which does not mention the Marketplace bar."
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "Needing admin.* scopes: partner program membership required, not self-serve.",
@@ -287,6 +284,6 @@
     "https://docs.slack.dev/tools/developer-program/"
   ],
   "generated_by": "seeded",
-  "last_checked": "2026-12-06",
-  "aliases": []
+  "aliases": [],
+  "last_checked": "2026-12-06"
 }
