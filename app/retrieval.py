@@ -25,6 +25,7 @@ anything else is forced down. That check lives in agent.py.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import re
 from urllib.parse import urlparse
 
@@ -91,7 +92,9 @@ async def fetch_one(client: httpx.AsyncClient, url: str) -> tuple[str, str, int,
     ctype = (r.headers.get("content-type") or "").lower()
     if "html" not in ctype and "text" not in ctype:
         return url, "", r.status_code, ""
-    return url, strip_html(r.text)[:MAX_CHARS_PER_PAGE], 200, r.text[:400000]
+    # Report the URL we ACTUALLY landed on, not the one we asked for.
+    final = str(r.url)
+    return final, strip_html(r.text)[:MAX_CHARS_PER_PAGE], 200, r.text[:400000]
 
 
 async def fetch_all(urls: list[str], budget: int | None = None) -> list[dict]:
@@ -107,18 +110,55 @@ async def fetch_all(urls: list[str], budget: int | None = None) -> list[dict]:
     ) as client:
         results = await asyncio.gather(*(fetch_one(client, u) for u in urls))
 
+    # Dedupe AFTER the fetch, on the resolved URL and on content.
+    #
+    # developers.x, developer.x, docs.x and x/docs frequently all redirect to
+    # one page. Deduping on the requested string meant the same document
+    # occupied four of eight slots and the guide listed four "sources" that
+    # were one document. Airtable came back with 2 real pages out of 8 slots
+    # that way.
     pages = []
+    seen_url: set[str] = set()
+    seen_body: set[str] = set()
     for url, text, status, raw in results:
-        if status == 200 and len(text) > 500:
-            pages.append({"url": url, "text": text, "status": status, "html": raw})
+        if status != 200 or len(text) <= 500:
+            continue
+        key = url.rstrip("/").lower()
+        body = hashlib.sha1(text[:6000].encode("utf-8", "ignore")).hexdigest()
+        if key in seen_url or body in seen_body:
+            continue
+        seen_url.add(key)
+        seen_body.add(body)
+        pages.append({"url": url, "text": text, "status": status, "html": raw})
     # Doc-looking URLs first, then longest, so the budget goes to real content.
     pages.sort(key=lambda p: (not looks_like_docs(p["url"]), -len(p["text"])))
     return pages[:budget]
 
 
+def llms_txt_candidates(proposed: list[str]) -> list[str]:
+    """Modern docs platforms publish /llms.txt, a plain-text index of the site.
+
+    Worth probing because the sites that hide their content behind JavaScript,
+    which defeats a plain fetch, are disproportionately the ones that ship it.
+    """
+    out: list[str] = []
+    for u in proposed[:6]:
+        try:
+            p = urlparse(u)
+        except ValueError:
+            continue
+        if p.scheme and p.netloc:
+            root = f"{p.scheme}://{p.netloc}"
+            for path in ("/llms.txt", "/llms-full.txt"):
+                if root + path not in out:
+                    out.append(root + path)
+    return out
+
+
 async def discover(app_query: str, proposed: list[str]) -> list[dict]:
     """Two rounds. Proposed URLs plus conventional roots, then a hop onward."""
-    first = await fetch_all(list(proposed) + guess_roots(app_query, proposed))
+    roots = guess_roots(app_query, proposed)
+    first = await fetch_all(list(proposed) + roots + llms_txt_candidates(proposed + roots))
     if len(first) >= MAX_PAGES:
         return first
     seen = {p["url"] for p in first}
