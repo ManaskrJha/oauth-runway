@@ -5,8 +5,9 @@
   "summary": "You can build against your own account in under an hour. Letting anyone else use it needs Advanced Access, which needs App Review, which needs Business Verification with legal documents for a real registered company. Plan for rejection cycles rather than a single submission.",
   "time_to_dev": {
     "text": "15 to 45 minutes",
-    "evidence": "verified",
-    "source": "https://developers.facebook.com/docs/development/create-an-app"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "time_to_production": {
     "text": "Several weeks, assuming Business Verification clears",
@@ -15,8 +16,9 @@
   },
   "cost": {
     "text": "Free to submit",
-    "evidence": "verified",
-    "source": "https://developers.facebook.com/docs/development/create-an-app"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "where_to_start": "https://developers.facebook.com/apps/creation/ (first screen: app name + contact email, then the use-case picker). You must first register a developer account and be logged in at https://developers.facebook.com. App Review itself is driven from App Dashboard > App Review > Permissions and Features.",
   "console_url": "https://developers.facebook.com/apps/creation/",
@@ -33,9 +35,10 @@
       "n": 2,
       "title": "//developers.facebook.com/apps/creation/, enter app name and contact email.",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/apps/creation/",
-      "console_url": "https://developers.facebook.com/apps/creation/"
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "https://developers.facebook.com/apps/creation/",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 3,
@@ -57,9 +60,10 @@
       "n": 5,
       "title": "Under Facebook Login > Settings add your callback to \"Valid OAuth redirect URIs\"",
       "detail": "Strict Mode \"requires an exact match from your Valid OAuth redirect URIs list\" and \"the full URI must be an exact match, including all parameters, with the exception of the optional state parameter.\" Also turn on \"Enforce HTTPS. This setting requires HTTPS for OAuth Redirects.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 6,
@@ -97,9 +101,10 @@
       "n": 12,
       "title": "say whether users can sign in with Meta auth, and supply working test instructions and credentials",
       "detail": "Explicitly: \"Do not include your personal Meta Technologies app account's credentials.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "scopes": [
@@ -164,8 +169,9 @@
     },
     {
       "text": "a LinkedIn-style trap also exists here via the icon - your 1024x1024 app icon must contain no Meta trademarks.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "you cannot request Advanced Access until you have made a successful live API call with that exact permission, within the last 30 days. You must ship a working integration before you can ask permission to ship it.",
@@ -174,13 +180,15 @@
     },
     {
       "text": "Strict Mode demands an exact match \"including all parameters, with the exception of the optional state parameter.\" Dynamic callback URLs do not work. The doc's own workaround: \"use the state parameter to pass back the dynamic information to a limited number of redirect URIs.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "flipping to Live mode before approval can break your app for your own team. The docs warn it may render the app \"unusable for users who have a role on your app.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"If we are unable to access your app to test it, your entire submission will be rejected.\" Not the one permission - the entire submission. One dead link on a staging deploy nukes a two-week wait.",
@@ -194,28 +202,33 @@
     },
     {
       "text": "Access Verification for Tech Providers was RETIRED. The official doc now reads \"Access Verification is no longer required\" with \"The information below describes the legacy Access Verification process and is retained for reference\", per a blog post dated 2026/10/09: \"The Access Verification form, its prerequisites, and its status field will be removed from App Dashboard.\" What survives: \"Business Verification is still required before your app can access data owned by other businesses\" and \"App Review is still required for advanced permissions, and the review standards for those permissions are unchanged.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "the Tech Providers page I opened still describes Access Verification as required, contradicting the retirement notice. If a guide cites the Tech Providers page it will give wrong advice. This is a good example of why source-dated verification matters.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "approval is not permanent. The annual Data Protection Assessment gives you 60 days and \"Administrators who miss this deadline face platform access loss.\" The notification goes to the app's primary contact email - if that inbox is stale you lose access without noticing.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "3 concurrent submissions, 15 per rolling 30 days. Spray-and-pray resubmission is not available.",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"Making changes to your app's basic or advanced settings after you have submitted may require re-review.\".",
-      "evidence": "verified",
-      "source": "https://developers.facebook.com/docs/development/create-an-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "blockers": [],
@@ -275,5 +288,12 @@
     "https://developers.facebook.com/docs/app-review/faqs",
     "https://www.facebook.com/business/help/2058515294227817"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "last_checked": "2026-12-06",
+  "aliases": [
+    "meta",
+    "facebook",
+    "instagram",
+    "fb"
+  ]
 }

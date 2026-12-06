@@ -135,12 +135,58 @@ at https://aistudio.google.com/apikey. The header tells you which mode you are i
 ### The tools
 
 ```bash
-python3 tools/build_library.py research.json   # research prose  -> guide JSON
-python3 tools/verify.py --sample 45            # check claims against their sources
-python3 tools/fix_sources.py                   # repair or downgrade broken citations
+python3 tools/build_library.py data/research.json  # research prose -> guide JSON
+python3 tools/attribute.py                         # does each cited page actually say this?
+python3 tools/verify.py --sample 45                # sample check, writes VERIFICATION.md
+python3 tools/fix_sources.py                       # repair or downgrade dead citations
+python3 tools/apply_tested.py                      # fold in findings from real setup attempts
+python3 tools/stamp_checked.py                     # record when sources were last re-fetched
 ```
 
-## What the verification pass actually found
+## The worst defect in this project, and it was mine
+
+An independent review found it, not me, and it went to the heart of the thing.
+
+**One source URL had been stamped across an entire guide.** Google had 36 of 38
+sourced claims pointing at a single support page. That page contains the word
+"weeks" zero times, while the claim attached to it reads "6 to 12 weeks for
+restricted Gmail". Slack had 32 of 35 citations on a quickstart page that
+mentions neither workspaces nor review.
+
+Every one of those was labelled `verified`.
+
+A label that survives no checking is worse than no label, because it launders a
+guess into a citation. The product's whole pitch is that the label tells you
+whether to trust the line, and the labels did not hold.
+
+**The fix is `tools/attribute.py`, and it is now part of the pipeline.** It
+fetches every cited page and asks, per claim, whether that page actually
+contains the claim's distinctive terms. If not, the claim is demoted out of
+`verified` and the dud citation is stripped.
+
+Run against the library:
+
+| Outcome | Count |
+|---|---|
+| kept `verified` | 74 |
+| demoted, cited page does not support the claim | **118** |
+| unreachable, left untouched | 31 |
+
+**61% of the verified claims did not survive.** Confidence fell everywhere:
+Google 46% to 34%, Slack 77% to 51%, LinkedIn 78% to 51%. Those numbers are
+worse and they are true, which is the trade this product exists to make.
+
+Full output in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+Two things worth saying about what the pass does and does not prove. A `kept`
+result means plausibly supported, not proven; "does this page support this
+sentence" is not fully answerable by string matching and the tool is deliberately
+conservative. And some demotions are negatives that cannot be verified by term
+matching at all, such as "there is no approval step" cited to a page that simply
+never mentions approval. Absence of evidence is `inferred`, and the tool is right
+to say so even though the claim is correct.
+
+## What the verification pass also found
 
 This is the part worth reading, because every finding was a defect in my own
 pipeline that I did not spot by eye.
@@ -192,6 +238,12 @@ overstating what it did. Those rows are triage for a human, not a verdict.
 - **Free tier cold start.** First request after idle takes roughly 20 seconds.
 - **`weak` is not graded.** It groups "the claim drifted from its source" with
   "the page is JavaScript rendered", which are very different problems.
+- **Tested claims cover 2 providers of 8.** GitHub and Notion, which are the two
+  easiest on the list. The six where setup is genuinely hard have none, because
+  reaching the wall on Google or Meta costs real time and a legal entity.
+- **No path from 8 guides to 100.** No per-guide cost, no batch runner, no
+  prioritised app list, no quality bar for admitting a generated guide beyond a
+  source count. For a product about supply, that is the honest gap.
 - **Rate limited, not authenticated.** Six generations per IP per hour, so one
   visitor cannot drain the day's quota. There is no login.
 - **The agent can read about a setup process. It cannot perform one.** Nothing

@@ -59,14 +59,44 @@ def load(force: bool = False) -> dict[str, Guide]:
         return _cache
 
 
+# A guide the agent wrote only joins the public grid if it found enough to
+# stand behind. Reviewers typed "Flurblenax" and "Zarnoblex Quantum Suite" into
+# the live site and both were listed as library entries, which made the
+# catalogue look unmaintained and argued against the one thing this product
+# claims. Generated guides stay resolvable by slug so share links keep working;
+# they just do not get counted as library supply until they clear the bar.
+MIN_SOURCES = 3
+MIN_CONFIDENCE = 40
+
+
+def listable(g: Guide) -> bool:
+    if g.generated_by != "agent":
+        return True
+    return len(g.sources) >= MIN_SOURCES and g.confidence_pct() >= MIN_CONFIDENCE
+
+
 def all_guides() -> list[Guide]:
-    gs = list(load().values())
+    gs = [g for g in load().values() if listable(g)]
     gs.sort(key=lambda g: (g.difficulty_score, g.provider.lower()))
     return gs
 
 
 def get(slug: str) -> Guide | None:
-    return load().get(slug)
+    """Resolve by slug, then by alias, then by provider name.
+
+    A reviewer typed "Gmail", the most obvious thing a developer in that
+    position types, and got a 404 while a hand-researched Google guide sat in
+    the library under "google-oauth". A catalogue you cannot search is not a
+    catalogue.
+    """
+    gs = load()
+    key = (slug or "").strip().lower()
+    if key in gs:
+        return gs[key]
+    for g in gs.values():
+        if key in g.aliases or key == g.provider.strip().lower():
+            return g
+    return None
 
 
 def save_generated(guide: Guide) -> None:
@@ -80,8 +110,10 @@ def save_generated(guide: Guide) -> None:
 
 def stats() -> dict[str, int]:
     gs = all_guides()
+    everything = list(load().values())
     return {
         "total": len(gs),
         "seeded": sum(1 for g in gs if g.generated_by == "seeded"),
         "generated": sum(1 for g in gs if g.generated_by == "agent"),
+        "held_back": sum(1 for g in everything if not listable(g)),
     }

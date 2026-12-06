@@ -1,0 +1,488 @@
+# Attribution pass
+
+Every claim labelled `verified` was checked against the page it cites. A claim keeps the label only if the cited page actually contains its distinctive terms. Anything else is demoted to `inferred` and the dud citation is removed.
+
+| Outcome | Count |
+|---|---|
+| demoted, page does not support | 118 |
+| kept verified | 74 |
+| unreachable, left alone | 31 |
+
+Pages that could not be reached are left untouched. Unreachable is not the same as unsupported.
+
+## Demoted
+
+- **GitHub / time_to_dev** demoted
+  - claim: 5 to 10 minutes
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: 5 to 10 minutes, minutes | found: none
+- **GitHub / time_to_production** demoted
+  - claim: Same day. There is no approval step
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: approval | found: none
+- **GitHub / cost** demoted
+  - claim: Free
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for:  | found: none
+- **GitHub / review[2]** demoted
+  - claim: For normal operation: none. Neither app type is reviewed, verified or approved by GitHub before external users can use it. Three approval-shaped thing
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: normal, operation, neither, reviewed, verified | found: github
+- **GitHub / gotchas[5]** demoted
+  - claim: THE CALLBACK URL MATCHING RULE IS NON-OBVIOUS AND CHANGED. With wildcard matching enabled, the host excluding subdomains and the port must match, and 
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: example.com, oauth.example.com, example.org, https, example | found: callback
+- **GitHub / gotchas[6]** demoted
+  - claim: THE AUTHORIZATION CODE EXPIRES IN 10 MINUTES.
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: authorization, expires, minutes | found: authorization
+- **GitHub / gotchas[8]** demoted
+  - claim: GITHUB APP NAMES ARE GLOBALLY UNIQUE AND CAPPED AT 34 CHARACTERS. Your preferred name is probably taken. Minor, but it stalls people mid-form.
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: github, names, globally, unique, capped | found: github
+- **GitHub / gotchas[13]** demoted
+  - claim: OAUTH APPS GIVE YOU EVERYTHING THE USER CAN REACH. An authorized OAuth App gains access to all resources the authorizing user can access in approved o
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: oauth, access, everything, reach, authorized | found: oauth, access
+- **GitHub / gotchas[14]** demoted
+  - claim: STORE THE PRIVATE KEY PROPERLY. GitHub App server-to-server auth is JWT-signed with a downloaded PEM; there is no way to re-download it, only to gener
+  - cited: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
+  - looked for: store, private, properly, github, server-to-server | found: private, github
+- **Google / scopes[1]** demoted
+  - claim: The tier assignment is the whole game, and the split is counterintuitive. google.com/workspace/gmail/api/auth/scopes and./drive/api/guides/api-specifi
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: google.com, assignment, whole, split, counterintuitive | found: google
+- **Google / review[3]** demoted
+  - claim: CASA SECURITY ASSESSMENT: triggered when the app requests restricted scopes and can touch that data from or through a third-party server. Google does 
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: appdefensealliance.org, app defense alliance, application security verification, bishop fox, leviathan security group | found: security
+- **Google / review[4]** demoted
+  - claim: EXEMPTIONS: verification is not required if the app's user type is Internal (single Workspace domain) or Personal, or while publishing status is Testi
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: exemptions, verification, internal, single, workspace | found: verification
+- **Google / gotchas[0]** demoted
+  - claim: SEVEN-DAY TOKENS IN TESTING. While publishing status is Testing with External user type, refresh tokens expire 7 days after consent. Teams build for a
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: tokens, testing, seven-day, publishing, status | found: none
+- **Google / gotchas[3]** demoted
+  - claim: EDITING BRANDING MID-REVIEW FAILS THE REVIEW. Changing app name, logo or URLs while a review is active is a named failure cause. Freeze your branding 
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: branding, review, editing, mid-review, fails | found: none
+- **Google / gotchas[5]** demoted
+  - claim: HOME PAGE CANNOT BE BEHIND A LOGIN and must visibly relate to the app under review. A generic company landing page or a waitlist gate fails.
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: behind, login, visibly, relate, review | found: none
+- **Google / gotchas[6]** demoted
+  - claim: THE DEMO VIDEO HAS SPECIFIC MECHANICAL REQUIREMENTS: unlisted on YouTube, in English, must show the OAuth consent screen with your app name, must show
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: most first submissions fail here, submissions, video, specific, mechanical | found: specific
+- **Google / gotchas[7]** demoted
+  - claim: DOMAIN OWNERSHIP IS This surprises people who do not own the apex domain.
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: domain, ownership, surprises, people | found: none
+- **Google / gotchas[8]** demoted
+  - claim: THE CONSOLE MOVED. Scopes are no longer under 'APIs & Services > OAuth consent screen'; they are under Google Auth platform > Data Access. Every older
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: apis & services > oauth consent screen, google auth, data access, console, moved | found: console, scopes
+- **Google / gotchas[9]** demoted
+  - claim: WORKSPACE ADMINS CAN OVERRIDE EVERYTHING. If a Workspace admin marks your app Trusted, it is treated as internal for that organization, bypassing the 
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: workspace, admins, override, everything, admin | found: none
+- **Google / gotchas[11]** demoted
+  - claim: HTTPS IS REQUIRED for web app redirect URIs, and Google 'may reject OAuth requests that don't originate from or resolve to a secure context'. google.c
+  - cited: https://support.google.com/cloud/answer/13463073
+  - looked for: may reject oauth requests that don, google.com, google, oauth, https | found: google, oauth
+- **LinkedIn / time_to_dev** demoted
+  - claim: Under an hour, if you already have a verified company Page
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: already, verified, company | found: none
+- **LinkedIn / time_to_production** demoted
+  - claim: Gated on partner programme acceptance. Often no self-serve path exists
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: gated, partner, programme, acceptance, often | found: partner
+- **LinkedIn / cost** demoted
+  - claim: Free to apply. Acceptance is the constraint, not money
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: apply, acceptance, constraint, money | found: apply
+- **LinkedIn / scopes[8]** demoted
+  - claim: Events Management: r_events, rw_events CLOSED: r_compliance and w_compliance - "Access is closed and may not be requested." Company Intelligence API -
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: access is closed and may not be requested., rw_organization_admin is, , and, no api calls allowed, events management | found: access is closed and may not be requested., , and
+- **LinkedIn / review[1]** demoted
+  - claim: Gate B, product access review (Community Management, Advertising, Lead Sync, Conversions, Matched Audiences, Events Management). "every developer must
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: community management, lead sync, matched audiences, events management, review | found: access
+- **LinkedIn / review[3]** demoted
+  - claim: none published for Gate B. For Gate C, explicitly "no fixed timeline.".
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: no fixed timeline., for gate, published, explicitly, fixed | found: none
+- **LinkedIn / review[4]** demoted
+  - claim: "If your application is rejected, review the qualifications, create a new app, and submit a new Development tier access request form. You won't be abl
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: development, access, application, rejected, review | found: access, application
+- **LinkedIn / review[7]** demoted
+  - claim: unsupported/restricted use case; personal rather than business email; incomplete form fields; missing Page verification; and app names containing Link
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: ensure that your application doesn, names, linkedin, microsoft, unsupported | found: linkedin, microsoft
+- **LinkedIn / gotchas[0]** demoted
+  - claim: rejection means starting over. "You won't be able to re-apply for Development tier access with your existing app." New app, new Page verification, new
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: you won, rejection, means, starting, re-apply | found: access
+- **LinkedIn / gotchas[1]** demoted
+  - claim: "Apps are permanently associated with a specific LinkedIn Page and cannot be transferred to another page." Associate with the wrong Page and the app i
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: permanently, associated, specific, linkedin, transferred | found: linkedin
+- **LinkedIn / gotchas[2]** demoted
+  - claim: you need a LinkedIn Page and a cooperative super admin before you can do anything. The super admin "has 30 days to approve the request" - a solo devel
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: has 30 days to approve the request, super, admin, linkedin, cooperative | found: linkedin, approve
+- **LinkedIn / gotchas[3]** demoted
+  - claim: "our Community Management APIs are only available to registered legal organizations for commercial use cases only." Side projects, hobby apps and indi
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: community management, community, management, available, registered | found: available
+- **LinkedIn / gotchas[4]** demoted
+  - claim: "Personal email addresses won't pass the vetting process." A gmail.com address on the form is an automatic fail.
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: personal email addresses won, gmail.com, personal, email, addresses | found: email
+- **LinkedIn / gotchas[6]** demoted
+  - claim: refresh tokens are a partner privilege. "Programmatic refresh tokens are available for a limited set of partners." Access tokens last 60 days, and the
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: linkedin.com, refresh, tokens, token, partner | found: partner
+- **LinkedIn / gotchas[7]** demoted
+  - claim: HTTPS, absolute, no fragment, and "Parameters are ignored" - so you cannot encode state in the callback query string, you must use the state parameter
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: parameters are ignored, state, https, absolute, fragment | found: none
+- **LinkedIn / gotchas[8]** demoted
+  - claim: authorization codes have "a 30-minute lifespan and must be used immediately.".
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: authorization, codes, minute, lifespan, immediately | found: authorization
+- **LinkedIn / gotchas[9]** demoted
+  - claim: changing your app's scopes invalidates all previously issued access tokens and forces every user to re-authenticate.
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: changing, scopes, invalidates, previously, issued | found: changing, access
+- **LinkedIn / gotchas[10]** demoted
+  - claim: "No Social Feeds" - "none of the data provided via our Community Management APIs can be used in a social feed use case (e.g. to display a feed of Link
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: no social feeds, s website or intranet)., member data shouldn, no headless or fake accounts., linkedin automation | found: none
+- **LinkedIn / gotchas[11]** demoted
+  - claim: Development tier limits of 500 calls/app/day and 100 calls/member/day, with BATCH_GET entirely blocked and webhooks disabled, mean you cannot load-tes
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: calls, development, limits, member, batch | found: member
+- **LinkedIn / step 1** demoted
+  - claim: This is step 1 of LinkedIn's own quick start and it is a hard prerequisite.
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: linkedin, quick, start, prerequisite | found: linkedin
+- **LinkedIn / step 3** demoted
+  - claim: "Your page super admin is responsible for approving or denying the request to associate an app with a LinkedIn
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: super, admin, responsible, approving, denying | found: request
+- **LinkedIn / step 4** demoted
+  - claim: ".
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for:  | found: none
+- **LinkedIn / step 5** demoted
+  - claim: Redirect URLs must be HTTPS and absolute ("https://dev.example.com/auth/linkedin/callback", not "/auth/linkedi
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: , not, dev.example.com, https, redirect, absolute | found: linkedin
+- **LinkedIn / step 7** demoted
+  - claim: For Community Management you must supply a verified business email address ("Personal email addresses won't pass the vetting process"), your organizat
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for: personal email addresses won, ), your organization, for community management, email, address | found: email, address
+- **LinkedIn / step 12** demoted
+  - claim: ".
+  - cited: https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access
+  - looked for:  | found: none
+- **Meta / Facebook / time_to_dev** demoted
+  - claim: 15 to 45 minutes
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: 15 to 45 minutes, minutes | found: none
+- **Meta / Facebook / cost** demoted
+  - claim: Free to submit
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: submit | found: submit
+- **Meta / Facebook / gotchas[1]** demoted
+  - claim: a LinkedIn-style trap also exists here via the icon - your 1024x1024 app icon must contain no Meta trademarks.
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: linkedin-style, exists, contain, trademarks | found: none
+- **Meta / Facebook / gotchas[3]** demoted
+  - claim: Strict Mode demands an exact match "including all parameters, with the exception of the optional state parameter." Dynamic callback URLs do not work. 
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: dynamic callback urls do not work. the doc, strict mode, state, parameter, dynamic | found: none
+- **Meta / Facebook / gotchas[4]** demoted
+  - claim: flipping to Live mode before approval can break your app for your own team. The docs warn it may render the app "unusable for users who have a role on
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: flipping, approval, break, render, unusable | found: users
+- **Meta / Facebook / gotchas[7]** demoted
+  - claim: Access Verification for Tech Providers was RETIRED. The official doc now reads "Access Verification is no longer required" with "The information below
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: access verification is no longer required, , per a blog post dated 2026/10/09:, what survives:, access verification, tech providers | found: none
+- **Meta / Facebook / gotchas[8]** demoted
+  - claim: the Tech Providers page I opened still describes Access Verification as required, contradicting the retirement notice. If a guide cites the Tech Provi
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: tech providers, access verification, providers, verification, opened | found: verification, access
+- **Meta / Facebook / gotchas[9]** demoted
+  - claim: approval is not permanent. The annual Data Protection Assessment gives you 60 days and "Administrators who miss this deadline face platform access los
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: the notification goes to the app, data protection assessment, access, approval, permanent | found: access
+- **Meta / Facebook / gotchas[10]** demoted
+  - claim: 3 concurrent submissions, 15 per rolling 30 days. Spray-and-pray resubmission is not available.
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: concurrent, submissions, rolling, spray-and-pray, resubmission | found: available
+- **Meta / Facebook / gotchas[11]** demoted
+  - claim: "Making changes to your app's basic or advanced settings after you have submitted may require re-review.".
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: making changes to your app, making, changes, basic, advanced | found: changes
+- **Meta / Facebook / step 2** demoted
+  - claim: //developers.facebook.com/apps/creation/, enter app name and contact email.
+  - cited: https://developers.facebook.com/apps/creation/
+  - looked for: developers.facebook.com, developers, facebook, creation, enter | found: developers
+- **Meta / Facebook / step 5** demoted
+  - claim: Under Facebook Login > Settings add your callback to "Valid OAuth redirect URIs" Strict Mode "requires an exact match from your Valid OAuth redirect U
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: valid oauth redirect uris, also turn on, under facebook login, strict mode, oauth | found: redirect
+- **Meta / Facebook / step 12** demoted
+  - claim: say whether users can sign in with Meta auth, and supply working test instructions and credentials Explicitly: "Do not include your personal Meta Tech
+  - cited: https://developers.facebook.com/docs/development/create-an-app
+  - looked for: s credentials., meta technologies, credentials, whether, users | found: credentials, users
+- **Notion / time_to_dev** demoted
+  - claim: 10 to 30 minutes
+  - cited: https://www.notion.so/developers/tokens
+  - looked for: 10 to 30 minutes, minutes | found: none
+- **Notion / cost** demoted
+  - claim: Free
+  - cited: https://developers.notion.com/docs/authorization
+  - looked for:  | found: none
+- **Notion / scopes[8]** demoted
+  - claim: User information, three levels: no user information, user information without email addresses, or user information with email addresses. The email-inc
+  - cited: https://developers.notion.com/docs/authorization
+  - looked for: why does the api return an empty list, restricted scope, user information with email addresses, information, capability | found: information
+- **Notion / step 1** demoted
+  - claim: Decide which of the three auth types you need.
+  - cited: https://developers.notion.com/docs/authorization
+  - looked for: decide, types | found: none
+- **Notion / step 5** demoted
+  - claim: If prototyping, make a PAT at https://www.notion.so/developers/tokens on Business and Enterprise plans PAT creation is restricted by default and a wor
+  - cited: https://www.notion.so/developers/tokens
+  - looked for: www.notion.so, prototyping, https, notion, developers | found: notion
+- **Notion / step 6** demoted
+  - claim: For the real thing, go to https://app.notion.com/developers/connections and select 'New connection' enter a name, choose OAuth as the authentication m
+  - cited: https://app.notion.com/developers/connections
+  - looked for: new connection, any workspace, app.notion.com, connection, choose | found: none
+- **Notion / step 9** demoted
+  - claim: Build the OAuth flow send the user to https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code and owner=user (the d
+  - cited: https://api.notion.com/v1/oauth/authorize
+  - looked for: always use user, api.notion.com, oauth, build, https | found: notion
+- **Slack / time_to_dev** demoted
+  - claim: 15 to 45 minutes
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: 15 to 45 minutes, minutes | found: none
+- **Slack / time_to_production** demoted
+  - claim: Unlisted, same day. Marketplace, 10 workspaces and 20 MAU first, then up to 10 weeks
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: unlisted, marketplace, workspaces, weeks | found: marketplace
+- **Slack / cost** demoted
+  - claim: Free. No submission or listing fee
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: submission, listing | found: none
+- **Slack / scopes[2]** demoted
+  - claim: Triggers enhanced review or outright denial: any broad *:history scope across workspace messages and files; user-token *:history and user-token files:
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: files, history, scope, user-token, triggers | found: scope
+- **Slack / scopes[3]** demoted
+  - claim: Sign in with Slack: the current implementation uses the OpenID Connect scopes openid, profile and email, not the legacy identity.* scopes. Legacy mapp
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: identity.basic, identity.email, identity.avatar, identity.team, identity | found: slack
+- **Slack / review[1]** demoted
+  - claim: Installed on at least 10 active workspaces (active = used within the past 28 days) and at least 20 monthly active users. Security and compliance partn
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: active, least, installed, workspaces, within | found: none
+- **Slack / review[3]** demoted
+  - claim: Tested end to end on non-development workspaces, including install, setup, uninstall. Stage 1, Preliminary review: up to 10 business days. Checks list
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: salesforce.com, review, slack, security, functionality | found: slack
+- **Slack / gotchas[0]** demoted
+  - claim: The 10 workspace / 20 MAU wall is the whole game, and it is new. as of July 2026 you need 10 active workspaces and 20 monthly active users before you 
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: distribution, active, workspace, whole, workspaces | found: workspace
+- **Slack / gotchas[1]** demoted
+  - claim: Unlisted distribution is the actual answer for most people and almost nobody knows it exists. activating public distribution gives you a shareable ins
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: add to slack, the marketplace, distribution, slack, unlisted | found: slack
+- **Slack / gotchas[3]** demoted
+  - claim: Redirect URI rules are stricter than most OAuth providers. HTTPS mandatory, no wildcards at all, exact match or a subdirectory of a configured URL, an
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: https, configured, redirect, rules, stricter | found: https, configured
+- **Slack / gotchas[4]** demoted
+  - claim: Scopes you plan to use later will get you rejected now. Reviewers only consider scopes backed by a feature they can see working, so ship the narrow sc
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: scopes, later, rejected, reviewers, consider | found: scopes, feature
+- **Slack / gotchas[6]** demoted
+  - claim: Whole categories of app are banned outright, and several of them are exactly what an AI-era builder would try to build. apps that export or back up me
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: slack, message, meaningful, in-slack, functionality | found: slack, message
+- **Slack / gotchas[7]** demoted
+  - claim: The security review happens on their schedule, not yours. 'Due to the nature of testing multiple applications simultaneously, we cannot inform you of 
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: testing, security, review, happens, schedule | found: none
+- **Slack / gotchas[8]** demoted
+  - claim: Material changes can get you re-reviewed or delisted. Listing is not a one-time cost, it is an ongoing constraint on how much you can change the produ
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: material, changes, re-reviewed, delisted, listing | found: changes
+- **Slack / gotchas[9]** demoted
+  - claim: Verification tokens are dead. you must authenticate inbound requests with signing secrets or mutual TLS, and run TLS 1.2 or greater on every endpoint,
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: verification, tokens, authenticate, inbound, requests | found: authenticate
+- **Slack / gotchas[10]** demoted
+  - claim: Enterprise Grid is a separate shape of problem. and may need an Org Owner or Org Admin, and that Enterprise org support is listed as a distribution pr
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: enterprise grid, org owner, org admin, enterprise, separate | found: enterprise
+- **Slack / step 2** demoted
+  - claim: Go to https://api.slack.com/apps, sign in, create an app Choose 'From scratch' (name + development workspace) or 'From an app manifest'. paste the man
+  - cited: https://api.slack.com/apps
+  - looked for: from scratch, from an app manifest, api.slack.com, manifest.json, apps.manifest.create | found: slack
+- **Slack / step 3** demoted
+  - claim: Add scopes App Settings > OAuth & Permissions in the left sidebar, scroll to 'Bot Token Scopes'. Add user token scopes separately in the same screen i
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: bot token scopes, scopes.bot, scopes.user, app settings, scopes | found: app settings, scopes
+- **Slack / step 4** demoted
+  - claim: Add your redirect URL under OAuth & Permissions the redirect_uri must use HTTPS; wildcards are not allowed; the value you send must exactly match a co
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: redirect, configured, oauth, permissions, https | found: configured, https
+- **Slack / step 6** demoted
+  - claim: Build the real OAuth 2.0 flow before you go anywhere near distribution redirect the user to authorize with a state parameter, exchange the code at oau
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: user.access, oauth, token, parameter, access | found: build
+- **Slack / step 7** demoted
+  - claim: Turn on distribution a working OAuth 2.0 flow that mints and stores a token per workspace, SSL on every OAuth redirect URL, interactive component requ
+  - cited: https://docs.slack.dev/quickstart
+  - looked for: add to slack, enterprise grid, workspace, oauth, install | found: workspace, install
+- **X / Twitter / time_to_dev** demoted
+  - claim: 15 to 30 minutes
+  - cited: https://docs.x.com/llms.txt
+  - looked for: 15 to 30 minutes, minutes | found: none
+- **X / Twitter / time_to_production** demoted
+  - claim: Immediate. The constraint is which paid tier you can afford
+  - cited: https://docs.x.com/llms.txt
+  - looked for: immediate, constraint, afford | found: none
+- **X / Twitter / scopes[0]** demoted
+  - claim: OAuth 2.0 Authorization Code Flow with PKCE is the only user-context option for new apps. OAuth 1.0a permission levels (Read / Read-write / Read-write
+  - cited: https://docs.x.com/llms.txt
+  - looked for: authorization code flow, oauth, authorization, user-context, option | found: oauth
+- **X / Twitter / scopes[1]** demoted
+  - claim: COMPLETE SCOPE LIST, x.com/fundamentals/authentication/oauth-2-0/authorization-code.md with X's own descriptions:
+tweet.read - All the Tweets you can 
+  - cited: https://docs.x.com/llms.txt
+  - looked for: x.com, tweet.read, tweet.write, tweet.moderate.write, users.email | found: x.com
+- **X / Twitter / scopes[2]** demoted
+  - claim: NO SCOPE TRIGGERS AN APPROVAL PROCESS. There is no sensitive-scope review, no verification cliff, no restricted-scope application. This is dm.read and
+  - cited: https://docs.x.com/llms.txt
+  - looked for: dm.read, users.email, scope, triggers, approval | found: none
+- **X / Twitter / scopes[3]** demoted
+  - claim: THE SCOPE THAT MATTERS OPERATIONALLY IS offline.access. 'By default, the access token you create through the Authorization Code Flow with PKCE will on
+  - cited: https://docs.x.com/llms.txt
+  - looked for: ve used the offline.access scope, offline.access, authorization code flow, scope, access | found: access, token
+- **X / Twitter / scopes[4]** demoted
+  - claim: THE TRAP: holding a scope does not mean the endpoint is available to you. follows.write and like.write still appear in the list, but 'Following, Likes
+  - cited: https://docs.x.com/llms.txt
+  - looked for: follows.write, like.write, scope, write, holding | found: endpoint, available
+- **X / Twitter / scopes[5]** demoted
+  - claim: Changing permissions forces re-authorization. 0a: 'Changing permissions requires users to re-authorize your app to get new tokens with the updated sco
+  - cited: https://docs.x.com/llms.txt
+  - looked for: changing, permissions, forces, re-authorization, users | found: users, tokens
+- **X / Twitter / review[1]** demoted
+  - claim: Enforcement is after the fact, not before. 'Violations can result in app suspension, API access revocation, or permanent account bans.' The troublesho
+  - cited: https://docs.x.com/llms.txt
+  - looked for: developer guidelines, enforcement, violations, result, suspension | found: developer guidelines, access
+- **X / Twitter / review[2]** demoted
+  - claim: TWO THINGS DO GET REVIEWED, neither required for API access:
+(a) THE DEVELOPER EXHIBIT, an optional public gallery listing. 'Review runs before anythi
+  - cited: https://docs.x.com/llms.txt
+  - looked for: help.x.com, access, public, listing, review | found: access, account
+- **X / Twitter / gotchas[0]** demoted
+  - claim: THE TIER MODEL EVERY GUIDE DESCRIBES IS GONE. If your product's agent has any 2023-2025 training data it will confidently output 'Free tier: 1,500 pos
+  - cited: https://docs.x.com/llms.txt
+  - looked for: that is wrong for a new developer today., legacy, verified vs inferred, public utility apps, legacy free | found: none
+- **X / Twitter / gotchas[1]** demoted
+  - claim: OAUTH 1.0a IS DEAD FOR NEW APPS AND DYING FOR EVERYONE. 'OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2
+  - cited: https://docs.x.com/llms.txt
+  - looked for: oauth, client, secret, dying, everyone | found: oauth, client
+- **X / Twitter / gotchas[3]** demoted
+  - claim: FOLLOWS, LIKES AND QUOTE-POSTS ARE NO LONGER AVAILABLE ON SELF-SERVE AT ALL. The scopes still exist in the documented scope table. The endpoints do no
+  - cited: https://docs.x.com/llms.txt
+  - looked for: follows, likes, quote-posts, longer, available | found: available
+- **X / Twitter / gotchas[4]** demoted
+  - claim: YOU CANNOT REPLY UNLESS YOU WERE SUMMONED. 'Programmatic replies via POST /2/tweets are now only permitted when the original Post's author has "summon
+  - cited: https://docs.x.com/llms.txt
+  - looked for: s author has, summoned, mentioning, quoting, self-serve | found: none
+- **X / Twitter / gotchas[5]** demoted
+  - claim: POSTING A LINK COSTS 13x. Post: Create is $0.015, but 'Post: Create (with URL)' is $0.200 per request. Anything that shares links at volume has a wild
+  - cited: https://docs.x.com/llms.txt
+  - looked for: post: create (with url), posting, costs, request, anything | found: request
+- **X / Twitter / gotchas[6]** demoted
+  - claim: http://127.0.0.1, NOT http://localhost. Exact-match validation including trailing slashes. Max 10 callback URLs. The error you get is a 415 'Callback 
+  - cited: https://docs.x.com/llms.txt
+  - looked for: callback, localhost, exact-match, validation, including | found: none
+- **X / Twitter / gotchas[7]** demoted
+  - claim: CREDENTIALS ARE SHOWN ONCE. Regenerating invalidates the old ones.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: credentials, shown, regenerating, invalidates | found: none
+- **X / Twitter / gotchas[8]** demoted
+  - claim: AUTO-RECHARGE CAN STILL LEAVE YOU OUT OF CREDITS. 'Automatic charges can trigger at most once every 5 minutes' and auto-recharge 'does not run while y
+  - cited: https://docs.x.com/llms.txt
+  - looked for: and auto-recharge, s own warning:, out of credits, auto-recharge, credits | found: none
+- **X / Twitter / gotchas[9]** demoted
+  - claim: FREE CREDITS EXPIRE IN 3 MONTHS and are spent before purchased credits. Also each physical card can earn the $20 once across all accounts ever, so you
+  - cited: https://docs.x.com/llms.txt
+  - looked for: credits, expire, months, spent, purchased | found: none
+- **X / Twitter / gotchas[10]** demoted
+  - claim: THE 3 MILLION POST READ MONTHLY CAP applies to pay-per-use regardless of how much you are willing to spend.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: million, monthly, applies, pay-per-use, regardless | found: none
+- **X / Twitter / gotchas[11]** demoted
+  - claim: CONFIDENTIAL vs PUBLIC IS DECIDED BY A DROPDOWN YOU MIGHT CLICK PAST. Native App and Single Page App are public clients and get no client secret; Web 
+  - cited: https://docs.x.com/llms.txt
+  - looked for: you don, native app, single page app, web app, automated app | found: client
+- **X / Twitter / blockers[0]** demoted
+  - claim: No partner program, no gating, no approval queue for self-serve access. 'No written approval from X is needed.'.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: no written approval from x is needed., approval, partner, program, gating | found: none
+- **X / Twitter / blockers[1]** demoted
+  - claim: The practical blocker is money, not permission: there is no free tier for new signups, so you need a card and credits before you can run anything beyo
+  - cited: https://docs.x.com/llms.txt
+  - looked for: practical, blocker, money, permission, signups | found: none
+- **X / Twitter / blockers[4]** demoted
+  - claim: Post-hoc suspension is a real risk: policy violations lead to app suspension or permanent bans, with notice by email.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: suspension, post-hoc, policy, violations, permanent | found: none
+- **X / Twitter / step 2** demoted
+  - claim: Review and accept the Developer Agreement and Policy.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: developer agreement, review, accept, developer, agreement | found: developer
+- **X / Twitter / step 3** demoted
+  - claim: Complete your profile 'Provide basic information about how you'll use the API.'.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: provide basic information about how you, complete, profile, provide, basic | found: none
+- **X / Twitter / step 4** demoted
+  - claim: Click 'New App' / 'Create App' Provide 'a name, description, and use case for your app.'.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: new app, create app, provide, description | found: none
+- **X / Twitter / step 5** demoted
+  - claim: Enable OAuth 2.0 'To enable OAuth 2.0 in your App, you must enable it in your App's authentication settings found in the App settings section of the D
+  - cited: https://docs.x.com/llms.txt
+  - looked for: developer console, enable, oauth, settings, authentication | found: oauth, authentication
+- **X / Twitter / step 6** demoted
+  - claim: Choose your app type, which decides whether you are a confidential or public client Web App = confidential, Automated App / Bot = confidential, Native
+  - cited: https://docs.x.com/llms.txt
+  - looked for: web app, automated app, native app, single page app, client secret | found: none
+- **X / Twitter / step 7** demoted
+  - claim: Add your callback / redirect URLs to the app's allowlist 'URLs must match exactly (including trailing slashes)', 'Maximum of 10 callback URLs per app'
+  - cited: https://docs.x.com/llms.txt
+  - looked for: s allowlist, maximum of 10 callback urls per app, use https:// in production, callback, including | found: none
+- **X / Twitter / step 10** demoted
+  - claim: Add a payment method in the console and purchase credits Set a spending limit and optionally auto-recharge.
+  - cited: https://docs.x.com/llms.txt
+  - looked for: payment, method, console, purchase, credits | found: limit
+- **X / Twitter / step 11** demoted
+  - claim: Build the authorize URL https://x.com/i/oauth2/authorize?response_type=code&client_id=.&redirect_uri=.&scope=tweet.read%20users.read&state=.&code_chal
+  - cited: https://docs.x.com/llms.txt
+  - looked for: x.com, tweet.read, challenge, authorize, response | found: x.com, client

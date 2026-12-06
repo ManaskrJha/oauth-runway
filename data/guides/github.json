@@ -5,18 +5,21 @@
   "summary": "The easiest provider on this list. No review, no approval, no waiting. The only real decision is OAuth App versus GitHub App, and GitHub App is almost always the right answer because permissions are finer grained and it can act on its own behalf.",
   "time_to_dev": {
     "text": "5 to 10 minutes",
-    "evidence": "verified",
-    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "time_to_production": {
     "text": "Same day. There is no approval step",
-    "evidence": "verified",
-    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "cost": {
     "text": "Free",
-    "evidence": "verified",
-    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "where_to_start": "https://github.com/settings/developers which is Profile picture > Settings > Developer settings. Then choose 'OAuth Apps' or 'GitHub Apps' in the left sidebar. Direct: https://github.com/settings/applications/new for a new OAuth App, https://github.com/settings/apps/new for a new GitHub App. For an org-owned app, the same screens live under the organization's settings instead, which matters becaus",
   "console_url": "https://github.com/settings/developers",
@@ -170,8 +173,9 @@
     },
     {
       "text": "For normal operation: none. Neither app type is reviewed, verified or approved by GitHub before external users can use it. Three approval-shaped things that do exist and get confused with a review.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "ORG OAUTH APP ACCESS RESTRICTIONS. An org can require owner approval before any OAuth App touches its resources. Members can request access; owners approve or deny. Unapproved apps immediately lose access to the org's private resources, webhook deliveries from private org repos stop, and API access to private resources is blocked, while public resources remain reachable. GitHub's docs state this restriction is enabled by default for new organizations. GitHub Apps are NOT subject to this policy; they use the installation model instead, where an org owner or repo admin installs the app and picks which repositories it can see. This asymmetry is the strongest practical argument for GitHub Apps in a B2B product: with an OAuth App you can be switched off by org policy you do not control.",
@@ -222,13 +226,15 @@
     },
     {
       "text": "THE CALLBACK URL MATCHING RULE IS NON-OBVIOUS AND CHANGED. With wildcard matching enabled, the host excluding subdomains and the port must match, and the path must be a subdirectory of the registered callback. For a registered https://example.com/path, these MATCH: https://example.com/path, https://example.com/path/subdir/other, and https://oauth.example.com/path. These FAIL: https://example.com/bar, https://example.com:8080/path, https://example.org. With wildcard matching off, the redirect must match the callback exactly. Loopback is special-cased: for a 127.0.0.1 callback you may vary the port, which is what makes desktop and CLI flows workable.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "THE AUTHORIZATION CODE EXPIRES IN 10 MINUTES.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "UP TO 10 CALLBACK URLS PER APP, and 100 OAuth apps per user or organization.",
@@ -237,8 +243,9 @@
     },
     {
       "text": "GITHUB APP NAMES ARE GLOBALLY UNIQUE AND CAPPED AT 34 CHARACTERS. Your preferred name is probably taken. Minor, but it stalls people mid-form.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "EVERYTHING IN THE APP RECORD IS PUBLIC. GitHub's docs warn to only use information you consider public and to avoid internal URLs. Teams leak staging hostnames here.",
@@ -262,13 +269,15 @@
     },
     {
       "text": "OAUTH APPS GIVE YOU EVERYTHING THE USER CAN REACH. An authorized OAuth App gains access to all resources the authorizing user can access in approved orgs. There is no per-repository narrowing. For an AI agent product this is a real security story you will be asked about.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "STORE THE PRIVATE KEY PROPERLY. GitHub App server-to-server auth is JWT-signed with a downloaded PEM; there is no way to re-download it, only to generate a new one. the no-re-download detail is.",
-      "evidence": "verified",
-      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "PAID MARKETPLACE LISTINGS REQUIRE ORGANIZATION OWNERSHIP. An individual cannot sell. If you registered the app under your personal account intending to charge, you have a migration problem.",
@@ -324,5 +333,9 @@
     "https://docs.github.com/en/developers/github-marketplace/requirements-for-listing-an-app"
   ],
   "generated_by": "seeded",
-  "tested_on": "2026-12-05"
+  "tested_on": "2026-12-05",
+  "last_checked": "2026-12-06",
+  "aliases": [
+    "github-apps"
+  ]
 }

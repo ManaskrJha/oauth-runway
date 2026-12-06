@@ -126,8 +126,9 @@
     },
     {
       "text": "The tier assignment is the whole game, and the split is counterintuitive. google.com/workspace/gmail/api/auth/scopes and./drive/api/guides/api-specific-auth, opened today.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "Gmail SENSITIVE: gmail.send, gmail.addons.current.message.readonly, gmail.addons.current.message.metadata. Gmail NON-SENSITIVE: gmail.labels, gmail.addons.current.action.compose. Gmail RESTRICTED: https://mail.google.com/, gmail.readonly, gmail.modify, gmail.compose, gmail.insert, gmail.metadata, gmail.settings.basic, gmail.settings.sharing.",
@@ -168,20 +169,23 @@
     },
     {
       "text": "CASA SECURITY ASSESSMENT: triggered when the app requests restricted scopes and can touch that data from or through a third-party server. Google does not do this itself. An independent App Defense Alliance authorized lab runs it against the CASA framework, which is built on the OWASP Application Security Verification Standard. The lab confirms you handle data securely and can delete user data on request, then issues the letter. Authorized labs listed on appdefensealliance.org today: Bishop Fox, DEKRA, Eydle, Leviathan Security Group, NCC Group, NetSentries, Prescient Security, TAC Security, ValueMentor.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "EXEMPTIONS: verification is not required if the app's user type is Internal (single Workspace domain) or Personal, or while publishing status is Testing, or if the app uses a service account to access only its own data with no Google-account-linked user data.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "gotchas": [
     {
       "text": "SEVEN-DAY TOKENS IN TESTING. While publishing status is Testing with External user type, refresh tokens expire 7 days after consent. Teams build for a month, then discover every integration silently dies weekly.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "TWO SEPARATE 100-USER CAPS. Testing status caps you at 100 test users on the allowlist. Separately, an app that is published but unverified has a hard cap of 100 total users after the unverified-app screen. People conflate these. Whether the published-unverified cap is lifetime-cumulative rather than concurrent is widely reported as cumulative and unrecoverable, but I could NOT confirm that specific characterization from an official page today. Treat as.",
@@ -195,8 +199,9 @@
     },
     {
       "text": "EDITING BRANDING MID-REVIEW FAILS THE REVIEW. Changing app name, logo or URLs while a review is active is a named failure cause. Freeze your branding before submitting.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "PRIVACY POLICY MUST BE ON THE SAME DOMAIN AS THE HOME PAGE. A Notion page, a Google Doc, or a policy on a different domain fails.",
@@ -205,28 +210,33 @@
     },
     {
       "text": "HOME PAGE CANNOT BE BEHIND A LOGIN and must visibly relate to the app under review. A generic company landing page or a waitlist gate fails.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "THE DEMO VIDEO HAS SPECIFIC MECHANICAL REQUIREMENTS: unlisted on YouTube, in English, must show the OAuth consent screen with your app name, must show the client ID in the browser address bar, and must show each requested scope actually doing something in the product. Most first submissions fail here. 'most first submissions fail here' is.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "DOMAIN OWNERSHIP IS This surprises people who do not own the apex domain.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "THE CONSOLE MOVED. Scopes are no longer under 'APIs & Services > OAuth consent screen'; they are under Google Auth platform > Data Access. Every older tutorial is wrong about the navigation.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "WORKSPACE ADMINS CAN OVERRIDE EVERYTHING. If a Workspace admin marks your app Trusted, it is treated as internal for that organization, bypassing the 100-user cap and the 7-day expiry. This is the real unlock for B2B deals and lets you sell into an enterprise before you are verified.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "ADDING A SCOPE LATER RE-TRIGGERS REVIEW. Verification is per scope set, not per app, so a feature that adds one restricted scope restarts the expensive path. I could not find a single page stating it plainly.",
@@ -235,8 +245,9 @@
     },
     {
       "text": "HTTPS IS REQUIRED for web app redirect URIs, and Google 'may reject OAuth requests that don't originate from or resolve to a secure context'. google.com/identity/protocols/oauth2/policies.",
-      "evidence": "verified",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "blockers": [],
@@ -303,5 +314,14 @@
     "https://www.appdefensealliance.org/standards/casa",
     "https://www.appdefensealliance.org/certification/authorized-labs"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "last_checked": "2026-12-06",
+  "aliases": [
+    "google",
+    "gmail",
+    "google-workspace",
+    "drive",
+    "google-drive",
+    "google-cloud"
+  ]
 }

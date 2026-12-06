@@ -314,5 +314,9 @@
     "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/partners/readiness/the_appexchange_starter_pack_for_isvs.pdf",
     "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_create.htm"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "last_checked": "2026-12-06",
+  "aliases": [
+    "sfdc"
+  ]
 }

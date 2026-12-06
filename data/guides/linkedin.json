@@ -5,18 +5,21 @@
   "summary": "The hardest one here, and not because the setup is difficult. Most useful LinkedIn APIs sit behind partner programmes you have to be accepted into. You need a verified company Page before you can create an app at all, and for several products there is no self-serve route at any price.",
   "time_to_dev": {
     "text": "Under an hour, if you already have a verified company Page",
-    "evidence": "verified",
-    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "time_to_production": {
     "text": "Gated on partner programme acceptance. Often no self-serve path exists",
-    "evidence": "verified",
-    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "cost": {
     "text": "Free to apply. Acceptance is the constraint, not money",
-    "evidence": "verified",
-    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "where_to_start": "https://www.linkedin.com/developers/apps/new (first screen: app name, the LinkedIn Page to associate, app logo, legal agreement). But step zero is https://www.linkedin.com/help/linkedin/answer/a543852 - you must have a LinkedIn Page first, because the app is bound to it. Product requests are then made from https://www.linkedin.com/developers/apps > your app > Products tab.",
   "console_url": "https://www.linkedin.com/developers/apps/new",
@@ -25,9 +28,10 @@
       "n": 1,
       "title": "This is step 1 of LinkedIn's own quick start and it is a hard prerequisite.",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 2,
@@ -41,25 +45,28 @@
       "n": 3,
       "title": "\"Your page super admin is responsible for approving or denying the request to associate an app with a LinkedIn",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 4,
       "title": "\".",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 5,
       "title": "Redirect URLs must be HTTPS and absolute (\"https://dev.example.com/auth/linkedin/callback\", not \"/auth/linkedi",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 6,
@@ -73,9 +80,10 @@
       "n": 7,
       "title": "For Community Management you must supply",
       "detail": "a verified business email address (\"Personal email addresses won't pass the vetting process\"), your organization's legal name, registered address, website, and privacy policy.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 8,
@@ -97,9 +105,10 @@
       "n": 12,
       "title": "\".",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "scopes": [
@@ -145,8 +154,9 @@
     },
     {
       "text": "Events Management: r_events, rw_events CLOSED: r_compliance and w_compliance - \"Access is closed and may not be requested.\" Company Intelligence API - not accepting new applications. an approved scope is not enough. \"members must have the appropriate roles as defined in Company Page Roles and Ad Account Roles to act on or read data from a given Company Page or Ad Account.\" rw_organization_admin is \"Restricted to organizations in which the authenticated member has the following role: ADMINISTRATOR.\" Your OAuth can succeed and the API call still fail because the consenting member is not a Page admin. \"If multiple scopes are requested, the user must consent to all of them and may not select the individual scopes\", and \"If you request a different scope than the previously granted scope, all the previous access tokens are invalidated.\" 500 API calls per app per 24 hrs, 100 API calls per member per 24 hrs, BATCH_GET endpoints give \"No API calls allowed\", and \"Webhook for Social Actions: Push notifications disabled.\" Advertising Development tier is read-unlimited but edit-capped at 5 ad accounts and 1 API-created test ad account.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "review": [
@@ -157,8 +167,9 @@
     },
     {
       "text": "Gate B, product access review (Community Management, Advertising, Lead Sync, Conversions, Matched Audiences, Events Management). \"every developer must complete an access request form(s) which LinkedIn will review and vet the developer and app to ensure the APIs will be used in accordance with our API terms and supported use cases.\" Development tier is vetted on approved use case, verified business email, verified organization, verified org website/domain, and Page verification of the app. Standard tier adds a screencast, test credentials, privacy policy and data-storage-compliance review.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "Gate C, partner programs. SNAP (sales) requires being \"approved as a Sales Navigator Application Platform (SNAP) partner.\" Talent integrations (Recruiter System Connect, Apply Connect, Apply with LinkedIn, Premium Job Posting) go through a partner application at business.linkedin.com. Audience Insights and Media Planning are \"restricted to developers who meet additional qualification criteria evaluated by LinkedIn\" via an application survey, and \"LinkedIn evaluates applications based on partnership fit and access criteria.\".",
@@ -167,13 +178,15 @@
     },
     {
       "text": "none published for Gate B. For Gate C, explicitly \"no fixed timeline.\".",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"If your application is rejected, review the qualifications, create a new app, and submit a new Development tier access request form. You won't be able to re-apply for Development tier access with your existing app.\" The same applies after a Standard tier rejection - you go back to a brand new app and a new Development tier form. There is no iterate-and-resubmit loop. And because apps are permanently bound to a Page, a new app means a new Page verification too.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"LinkedIn reserves the right to review applications and select partners at its discretion and a partner might not be upgraded even if they meet these minimum requirements.\" Meeting every published requirement does not entitle you to access.",
@@ -187,35 +200,41 @@
     },
     {
       "text": "unsupported/restricted use case; personal rather than business email; incomplete form fields; missing Page verification; and app names containing LinkedIn or Microsoft branding - \"Ensure that your application doesn't include any portion of the LinkedIn or Microsoft names or logos (e.g. Linked or In).\".",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "gotchas": [
     {
       "text": "rejection means starting over. \"You won't be able to re-apply for Development tier access with your existing app.\" New app, new Page verification, new form. Most platforms let you fix and resubmit. LinkedIn does not.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"Apps are permanently associated with a specific LinkedIn Page and cannot be transferred to another page.\" Associate with the wrong Page and the app is dead.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "you need a LinkedIn Page and a cooperative super admin before you can do anything. The super admin \"has 30 days to approve the request\" - a solo developer with no company Page is blocked at step one.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"our Community Management APIs are only available to registered legal organizations for commercial use cases only.\" Side projects, hobby apps and individuals are explicitly out.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"Personal email addresses won't pass the vetting process.\" A gmail.com address on the form is an automatic fail.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "your app must not include \"any portion of the LinkedIn or Microsoft names or logos (e.g. Linked or In).\" The \"e.g. Linked or In\" parenthetical is stricter than people expect.",
@@ -224,33 +243,39 @@
     },
     {
       "text": "refresh tokens are a partner privilege. \"Programmatic refresh tokens are available for a limited set of partners.\" Access tokens last 60 days, and the documented refresh path for everyone else is to send the member back through the authorization flow (silently, if they are still logged into linkedin.com and the token has not expired). If your token expires while the user is away, they must re-authorize. This breaks any unattended background-sync product.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "HTTPS, absolute, no fragment, and \"Parameters are ignored\" - so you cannot encode state in the callback query string, you must use the state parameter.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "authorization codes have \"a 30-minute lifespan and must be used immediately.\".",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "changing your app's scopes invalidates all previously issued access tokens and forces every user to re-authenticate.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "\"No Social Feeds\" - \"none of the data provided via our Community Management APIs can be used in a social feed use case (e.g. to display a feed of LinkedIn company updates on the company's website or intranet).\" Also \"member data shouldn't be used for advertising, sales, or recruiting use cases\", no exporting member data outside your app, no combining it with other data, and \"No Headless or Fake Accounts.\" A large share of \"LinkedIn automation\" product ideas are prohibited on their face.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "text": "Development tier limits of 500 calls/app/day and 100 calls/member/day, with BATCH_GET entirely blocked and webhooks disabled, mean you cannot load-test or demo at scale before Standard tier.",
-      "evidence": "verified",
-      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "blockers": [],
@@ -297,5 +322,7 @@
     "https://www.linkedin.com/developers/apps",
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/"
   ],
-  "generated_by": "seeded"
+  "generated_by": "seeded",
+  "last_checked": "2026-12-06",
+  "aliases": []
 }

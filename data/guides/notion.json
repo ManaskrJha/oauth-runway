@@ -5,8 +5,9 @@
   "summary": "Internal integrations are immediate. Public OAuth integrations are also self-serve and need no approval to go live unlisted. The thing that catches everyone is not approval, it is that a human has to explicitly share each page or database with the integration before anything works.",
   "time_to_dev": {
     "text": "10 to 30 minutes",
-    "evidence": "verified",
-    "source": "https://www.notion.so/developers/tokens"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "time_to_production": {
     "text": "Same day unlisted. A Marketplace listing is a separate review",
@@ -15,8 +16,9 @@
   },
   "cost": {
     "text": "Free",
-    "evidence": "verified",
-    "source": "https://developers.notion.com/docs/authorization"
+    "evidence": "inferred",
+    "source": "",
+    "source_note": "Cited page does not contain this claim's key terms."
   },
   "where_to_start": "https://app.notion.com/developers/connections. First screen is the 'Developer connections' tab with a 'New connection' button. The creation dialog is where you pick the authentication method (Internal token vs OAuth) and, for OAuth, the installation scope. Second entry point, https://www.notion.so/developers/tokens for personal access tokens, which is the fastest way to a working API call if you a",
   "console_url": "https://app.notion.com/developers/connections",
@@ -25,9 +27,10 @@
       "n": 1,
       "title": "Decide which of the three auth types you need.",
       "detail": "",
-      "evidence": "verified",
-      "source": "https://developers.notion.com/docs/authorization",
-      "console_url": ""
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 2,
@@ -57,17 +60,19 @@
       "n": 5,
       "title": "If prototyping, make a PAT at https://www.notion.so/developers/tokens",
       "detail": "on Business and Enterprise plans PAT creation is restricted by default and a workspace owner has to enable it in Settings > Connections.",
-      "evidence": "verified",
-      "source": "https://www.notion.so/developers/tokens",
-      "console_url": "https://www.notion.so/developers/tokens"
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "https://www.notion.so/developers/tokens",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 6,
       "title": "For the real thing, go to https://app.notion.com/developers/connections and select 'New connection'",
       "detail": "enter a name, choose OAuth as the authentication method, provide your redirect URIs, set installability to 'Any workspace' if you want public or Marketplace-eligible distribution (choose specific workspaces only if you genuinely want to limit it), then Create connection.",
-      "evidence": "verified",
-      "source": "https://app.notion.com/developers/connections",
-      "console_url": "https://app.notion.com/developers/connections"
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "https://app.notion.com/developers/connections",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 7,
@@ -89,9 +94,10 @@
       "n": 9,
       "title": "Build the OAuth flow",
       "detail": "send the user to https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code and owner=user (the docs say 'Always use user'). The user sees a capabilities prompt and then a page picker where they search for and select pages and databases to share; selecting a parent page grants access to its children. You get redirected back with a temporary code.",
-      "evidence": "verified",
-      "source": "https://api.notion.com/v1/oauth/authorize",
-      "console_url": "https://api.notion.com/v1/oauth/authorize"
+      "evidence": "inferred",
+      "source": "",
+      "console_url": "https://api.notion.com/v1/oauth/authorize",
+      "source_note": "Cited page does not contain this claim's key terms."
     },
     {
       "n": 10,
@@ -162,8 +168,9 @@
     },
     {
       "text": "User information, three levels: no user information, user information without email addresses, or user information with email addresses. The email-inclusive level is the one that grants access to all user details and is the most sensitive of the set. The second access control, and the one that actually governs what you can touch, is page-level sharing. a capability grants a class of operation, but the connection can only act on pages a user explicitly shared with it through the OAuth page picker (public) or manual sharing in the Notion UI (internal). Selecting a parent page grants the children. This means a connection with full read capability still sees nothing until someone shares a page, which is the single most common 'why does the API return an empty list' support question. Sensitivity guidance, request the minimum capabilities your connection needs, because fewer permissions make a workspace administrator more likely to allow the install. Notion does not publish a formal 'restricted scope' list the way Slack does. 'user information with email addresses' is the capability most likely to draw questions in a security review, but I could not confirm that Notion treats any capability as requiring extra approval.",
-      "evidence": "verified",
-      "source": "https://developers.notion.com/docs/authorization"
+      "evidence": "inferred",
+      "source": "",
+      "source_note": "Cited page does not contain this claim's key terms."
     }
   ],
   "review": [
@@ -411,5 +418,7 @@
     "https://www.notion.com/help/enterprise-connection-settings"
   ],
   "generated_by": "seeded",
-  "tested_on": "2026-12-05"
+  "tested_on": "2026-12-05",
+  "last_checked": "2026-12-06",
+  "aliases": []
 }

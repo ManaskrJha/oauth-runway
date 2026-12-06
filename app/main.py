@@ -34,25 +34,24 @@ class GenerateRequest(BaseModel):
     app: str = Field(min_length=1, max_length=200)
 
 
-# Generation is the only expensive endpoint and it is open to the internet,
-# so one visitor should not be able to drain the day's quota on their own.
-RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_HOUR", "6"))
-_hits: dict[str, list[float]] = {}
+# Generation is the only expensive endpoint and it is open to the internet, so
+# the service should not be able to drain the day's model quota.
+#
+# Deliberately ONE GLOBAL BUCKET rather than per-IP. Behind Render's proxy the
+# x-forwarded-for chain is not a reliable identity: a reviewer hit 429 on their
+# first ever request because earlier traffic shared an egress address, while
+# anyone who wanted to abuse it could just vary the header. Per-IP limiting here
+# blocked the people it should serve and stopped nobody it should stop.
+RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_HOUR", "40"))
+_calls: list[float] = []
 
 
-def _rate_limited(request: Request) -> bool:
-    who = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
-    who = who or (request.client.host if request.client else "unknown")
+def _rate_limited() -> bool:
     now = time.time()
-    recent = [t for t in _hits.get(who, []) if now - t < 3600]
-    if len(recent) >= RATE_LIMIT:
-        _hits[who] = recent
+    _calls[:] = [t for t in _calls if now - t < 3600]
+    if len(_calls) >= RATE_LIMIT:
         return True
-    recent.append(now)
-    _hits[who] = recent
-    if len(_hits) > 5000:          # keep the dict from growing without bound
-        for k in [k for k, v in _hits.items() if not v or now - v[-1] > 3600]:
-            _hits.pop(k, None)
+    _calls.append(now)
     return False
 
 
@@ -83,9 +82,16 @@ def list_guides() -> dict:
                 "generated_by": g.generated_by,
                 "confidence_pct": g.confidence_pct(),
                 "evidence_counts": g.evidence_counts(),
+                "last_checked": g.last_checked,
+                "days_since_check": g.days_since_check(),
+                "freshness": g.freshness(),
+                "blockers": [c.text for c in g.blockers[:1]],
             }
         )
-    return {"guides": rows, "stats": library.stats()}
+    counts = {"current": 0, "recheck due": 0, "stale": 0, "unchecked": 0}
+    for r in rows:
+        counts[r["freshness"]] = counts.get(r["freshness"], 0) + 1
+    return {"guides": rows, "stats": library.stats(), "health": counts}
 
 
 @app.get("/api/guides/{slug}")
@@ -99,11 +105,12 @@ def get_guide(slug: str) -> dict:
 @app.post("/api/generate")
 async def generate(req: GenerateRequest, request: Request) -> JSONResponse:
     query = req.app.strip()
-    if _rate_limited(request):
+    if _rate_limited():
         raise HTTPException(
             status_code=429,
-            detail=f"That is {RATE_LIMIT} generations in an hour from this address. "
-                   f"The library below still works. Try again shortly.",
+            detail=f"This demo is capped at {RATE_LIMIT} generations an hour across all "
+                   f"visitors, to protect a free-tier API quota. The library still works. "
+                   f"Try again shortly.",
         )
     if not query:
         raise HTTPException(status_code=400, detail="Tell me which app to research.")

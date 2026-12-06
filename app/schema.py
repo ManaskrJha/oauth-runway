@@ -23,6 +23,7 @@ Anything the agent cannot place in one of those three does not go in the guide.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, asdict
+from datetime import date
 from typing import Any, Literal
 
 Evidence = Literal["tested", "verified", "inferred", "unverified"]
@@ -92,6 +93,7 @@ class Step:
 class Guide:
     provider: str
     slug: str
+    aliases: list[str] = field(default_factory=list)
     difficulty: Difficulty = "moderate"
     summary: str = ""
 
@@ -112,6 +114,8 @@ class Guide:
     you_must_do: list[Claim] = field(default_factory=list)
 
     sources: list[str] = field(default_factory=list)
+    last_checked: str = ""         # ISO date the sources were last re-fetched
+    tested_on: str = ""            # ISO date of any real setup attempt
     generated_by: str = "seeded"   # "seeded" or "agent"
     generated_at: str = ""
     model: str = ""
@@ -150,11 +154,34 @@ class Guide:
         backed = counts["tested"] + counts["verified"] + 0.5 * counts["inferred"]
         return round(100 * backed / total)
 
+    def days_since_check(self) -> int | None:
+        """How stale this guide is. Supply health is a monitored number, not a
+        one-off check, so the age goes on the guide rather than in a report."""
+        if not self.last_checked:
+            return None
+        try:
+            then = date.fromisoformat(self.last_checked[:10])
+        except ValueError:
+            return None
+        return (date.today() - then).days
+
+    def freshness(self) -> str:
+        d = self.days_since_check()
+        if d is None:
+            return "unchecked"
+        if d <= 14:
+            return "current"
+        if d <= 45:
+            return "recheck due"
+        return "stale"
+
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["difficulty_score"] = self.difficulty_score
         d["evidence_counts"] = self.evidence_counts()
         d["confidence_pct"] = self.confidence_pct()
+        d["days_since_check"] = self.days_since_check()
+        d["freshness"] = self.freshness()
         return d
 
     @classmethod
@@ -162,6 +189,7 @@ class Guide:
         return cls(
             provider=str(d.get("provider", "")),
             slug=str(d.get("slug", "")),
+            aliases=[str(a).lower() for a in (d.get("aliases") or [])],
             difficulty=_coerce_difficulty(d.get("difficulty")),
             summary=str(d.get("summary") or ""),
             time_to_dev=Claim.from_dict(d.get("time_to_dev") or {}),
@@ -177,6 +205,8 @@ class Guide:
             agent_can_do=[Claim.from_dict(c) for c in (d.get("agent_can_do") or [])],
             you_must_do=[Claim.from_dict(c) for c in (d.get("you_must_do") or [])],
             sources=[str(s) for s in (d.get("sources") or [])],
+            last_checked=str(d.get("last_checked") or ""),
+            tested_on=str(d.get("tested_on") or ""),
             generated_by=str(d.get("generated_by") or "seeded"),
             generated_at=str(d.get("generated_at") or ""),
             model=str(d.get("model") or ""),
